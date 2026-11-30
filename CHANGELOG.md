@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-11-30
+
 ### Fixed
 
 - **An upstream-watch report too long for an issue is cut below GitHub's limit, and the whole report goes on the run's summary page.**
