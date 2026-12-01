@@ -10,6 +10,10 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 - **The shell lint runs the runner image's shellcheck instead of downloading one.**
 
+### Changed
+
+- **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.71.1](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.71.0...v0.71.1).** The release changed `.github/workflows/knowledge-sync.yaml`, `.github/PULL_REQUEST_TEMPLATE/knowledge-sync.md`, `.lokf/scripts/knowledge-sync.sh`, `website/scripts/build.sh`, `website/scripts/prepare.sh` and `website/scripts/vendor.sh` here.
+
 ## [0.6.4] - 2026-11-30
 
 ### Fixed
