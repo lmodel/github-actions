@@ -6,6 +6,10 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+### Fixed
+
+- **The shell lint runs the runner image's shellcheck instead of downloading one.**
+
 ## [0.6.4] - 2026-11-30
 
 ### Fixed
