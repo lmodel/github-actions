@@ -70,7 +70,7 @@ linkml_meta = LinkMLMeta({'annotations': {'docs_read': {'tag': 'docs_read', 'val
                      'rest_api_version': {'tag': 'rest_api_version',
                                           'value': '2026-03-10'},
                      'schemastore_commit': {'tag': 'schemastore_commit',
-                                            'value': 'f7c2f3bcb512651bd980ed6896639ea8ded9ddf0'}},
+                                            'value': 'd3a5e81083376e1595bb4e5f2bc040cc18ba9bac'}},
      'comments': ["GitHub's documentation is versionless, so the version is the "
                   'date its pages were read. With the SchemaStore commit in source '
                   'and the REST API version in the annotations, it says which '
@@ -115,7 +115,7 @@ linkml_meta = LinkMLMeta({'annotations': {'docs_read': {'tag': 'docs_read', 'val
                   'https://docs.github.com/en/rest/repos/rules',
                   'https://docs.github.com/en/rest/checks/runs',
                   'https://actions.github.io/buildtypes/workflow/v1'],
-     'source': 'https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json',
+     'source': 'https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json',
      'source_file': 'src/github_actions/schema/github_actions.yaml',
      'title': 'GitHub Actions workflows, actions and repository rulesets'} )
 

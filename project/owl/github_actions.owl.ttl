@@ -22,7 +22,7 @@ xsd:string a rdfs:Datatype , owl:Class ;
 	owl:equivalentClass _:c14n261 , _:c14n263 ;
 	skos:definition "A string." .
 <https://w3id.org/lmodel/github-actions.owl.ttl> dcterms:license "Apache-2.0"@en ;
-	dcterms:source <https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json> ;
+	dcterms:source <https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json> ;
 	dcterms:title "GitHub Actions workflows, actions and repository rulesets"@en ;
 	pav:version "2026-10-28"@en ;
 	<http://schema.org/inLanguage> "en"@en ;
@@ -34,7 +34,7 @@ xsd:string a rdfs:Datatype , owl:Class ;
 	skos:note "GitHub's documentation is versionless, so the version is the date its pages were read. With the SchemaStore commit in source and the REST API version in the annotations, it says which state of GitHub the model renders; scripts/check_upstream_release.py reads the same three pins and reports when one moves. The release tags are the schema's own versions."@en , "github_actions_core imports only the LinkML types, the workflow and action modules import the core, the rules module imports the workflow module, and this file adds only the document root, so an importer can take one module."@en ;
 	gha:docs_read "2026-10-28"@en ;
 	gha:rest_api_version "2026-03-10"@en ;
-	gha:schemastore_commit "f7c2f3bcb512651bd980ed6896639ea8ded9ddf0"@en .
+	gha:schemastore_commit "d3a5e81083376e1595bb4e5f2bc040cc18ba9bac"@en .
 gha:GhaAction a owl:Class ;
 	rdfs:label "GhaAction" ;
 	rdfs:seeAlso <https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax> ;

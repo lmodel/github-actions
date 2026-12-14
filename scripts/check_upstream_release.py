@@ -50,7 +50,7 @@ REPO = "SchemaStore/schemastore"
 # Move the commit when the copy is replaced, together with the schema
 # header's annotations (tests/test_schema_rules.py checks that they agree),
 # and empty KNOWN_DIFFERENCES.
-PINNED_COMMIT = "f7c2f3bcb512651bd980ed6896639ea8ded9ddf0"
+PINNED_COMMIT = "d3a5e81083376e1595bb4e5f2bc040cc18ba9bac"
 FILES = {
     "github-workflow.json": "src/schemas/json/github-workflow.json",
     "github-action.json": "src/schemas/json/github-action.json",

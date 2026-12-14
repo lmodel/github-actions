@@ -2,7 +2,7 @@ name: github_actions
 annotations:
   schemastore_commit:
     tag: schemastore_commit
-    value: f7c2f3bcb512651bd980ed6896639ea8ded9ddf0
+    value: d3a5e81083376e1595bb4e5f2bc040cc18ba9bac
   rest_api_version:
     tag: rest_api_version
     value: '2026-03-10'
@@ -23,7 +23,7 @@ comments:
 - github_actions_core imports only the LinkML types, the workflow and action modules
   import the core, the rules module imports the workflow module, and this file adds
   only the document root, so an importer can take one module.
-source: https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json
+source: https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json
 in_language: en
 see_also:
 - https://lmodel.github.io/github-actions
@@ -2298,6 +2298,6 @@ classes:
     class_uri: gha:RequiredStatusCheck
 metamodel_version: 1.12.0
 source_file: github_actions.yaml
-source_file_date: '2026-11-01T18:10:23'
+source_file_date: '2026-12-14T22:47:02'
 source_file_size: 3314
 

@@ -17,7 +17,7 @@ keywords:
   - repository ruleset
   - required status check
   - continuous integration
-source: https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json
+source: https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json
 license: Apache-2.0
 see_also:
   - https://lmodel.github.io/github-actions
@@ -27,7 +27,7 @@ see_also:
   - https://docs.github.com/en/rest/checks/runs
   - https://actions.github.io/buildtypes/workflow/v1
 annotations:
-  schemastore_commit: f7c2f3bcb512651bd980ed6896639ea8ded9ddf0
+  schemastore_commit: d3a5e81083376e1595bb4e5f2bc040cc18ba9bac
   rest_api_version: "2026-03-10"
   docs_read: "2026-10-28"
 comments:
