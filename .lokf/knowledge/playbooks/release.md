@@ -25,16 +25,17 @@ sources:
   - id: releaserc.json
     resource: .releaserc.json
     title: the release rules and the release commit message
-  - id: security.md
+  - id: security-release-reviewers
     resource: SECURITY.md
-    title: the settings not yet in force
+    title: the setting not yet in force
+    excerpt: required reviewers on the `release` Environment. Until it is, a qualifying merge releases with no human step.
   - resource: .github/workflows/semantic-release.yml
     title: the header comment and both jobs
   - resource: .github/scripts/changelog-release.mjs
     title: the check, notes and promote commands
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:44Z"
+  at: "2026-12-15T16:29:35Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -48,7 +49,7 @@ CONTRIBUTING.md's Releasing section and the [Semantic release](../workflows/sema
 ## Before the first release
 
 - Push the `v0.0.0` baseline tag on `main` before the first releasing merge, which then releases 0.1.0. Both release jobs refuse to run without a `v*` tag, because semantic-release would otherwise make the first release 1.0.0. `CHANGELOG.md` calls `v0.0.0` a baseline, not a release.[^changelog.md]
-- Configure required reviewers on the `release` GitHub Environment in the repository's settings, or every qualifying merge is released with no human step. SECURITY.md says that this setting is not yet in force.[^security.md]
+- Configure required reviewers on the `release` GitHub Environment in the repository's settings, or every qualifying merge is released with no human step. SECURITY.md says that this setting is not yet in force.[^security-release-reviewers]
 - Leave off any branch rule that requires pull requests, status checks or signed commits on `main`, because it would reject the release job's own push.
 
 ## For each change
@@ -65,5 +66,5 @@ CONTRIBUTING.md's Releasing section and the [Semantic release](../workflows/sema
 [^pyproject.toml]: pyproject.toml, the comment above name and the uv-dynamic-versioning settings
 [^changelog.md]: CHANGELOG.md, the paragraph on the v0.0.0 tag
 [^releaserc.json]: .releaserc.json, releaseRules and the git plugin's message
-[^security.md]: SECURITY.md, the paragraph after the table
+[^security-release-reviewers]: SECURITY.md, the paragraph after the table
 [^contributing-release-dispatch]: CONTRIBUTING.md, the item on the release in Releasing (maintainers)

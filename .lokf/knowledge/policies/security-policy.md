@@ -3,7 +3,7 @@ type: Policy
 id: https://w3id.org/lmodel/github-actions/knowledge/policies/security-policy
 genre: reference
 title: Security policy
-description: "How to report a vulnerability in github-actions (GitHub's private vulnerability reporting, not a public issue), which release gets fixes, what the repository releases and runs, what holds each workflow, the ruleset that holds main, and the two repository settings not yet in force: required reviewers on the release Environment, and secret scanning with push protection."
+description: "How to report a vulnerability in github-actions (GitHub's private vulnerability reporting, not a public issue), which release gets fixes, what the repository releases and runs, what holds each workflow, the rulesets that hold main and the v* release tags, secret scanning with push protection, and the one repository setting not yet in force: required reviewers on the release Environment."
 resource: SECURITY.md
 references:
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/main
@@ -29,6 +29,10 @@ sources:
     resource: SECURITY.md
     title: the scorecard.yml and codeql.yml row of What executes here
     excerpt: "`scorecard.yml` and `codeql.yml`, which publish the OpenSSF Scorecard and scan the code | Read-only checkout; only the upload of results can write: `security-events: write`, and for Scorecard `id-token: write`."
+  - id: security-settings
+    resource: SECURITY.md
+    title: the paragraph after the table
+    excerpt: A ruleset on `main` blocks deletion and force-pushes and keeps the history linear. A ruleset on tags matching `v*` blocks moving or deleting them. Secret scanning is on, with push protection.
   - id: dependabot.yml
     resource: .github/dependabot.yml
     title: the github-actions entry and the two uv entries
@@ -38,7 +42,7 @@ sources:
     excerpt: 'The release job''s tools, which .release/package-lock.json pins ... package-ecosystem: npm directory: "/.release" schedule: interval: monthly'
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:44Z"
+  at: "2026-12-15T16:29:35Z"
 status: draft
 ---
 
@@ -73,7 +77,7 @@ SECURITY.md says that every workflow declares `permissions: {}` at the top, pins
 
 ## Settings
 
-Three protections are repository settings, not files. SECURITY.md says that a ruleset on `main` blocks deletion and force-pushes and keeps the history linear, and that two are not yet in force: required reviewers on the `release` Environment, and secret scanning with push protection. Until they are, a qualifying merge releases with no human step. Nothing in CI can assert them, so keeping them on is the maintainer's job.
+Four protections are repository settings, not files. SECURITY.md says that a ruleset on `main` blocks deletion and force-pushes and keeps the history linear, that a ruleset on tags matching `v*` blocks moving or deleting them, and that secret scanning is on, with push protection.[^security-settings] It says that one is not yet in force: required reviewers on the `release` Environment. Until it is, a qualifying merge releases with no human step. Nothing in CI can assert these settings, so keeping them on is the maintainer's job.
 
 ## Not covered
 
@@ -86,4 +90,5 @@ Three protections are repository settings, not files. SECURITY.md says that a ru
 [^dependabot.yml]: .github/dependabot.yml, the updates list
 [^security-scripts]: SECURITY.md, What this repository releases
 [^security-scorecard-codeql]: SECURITY.md, the scorecard.yml and codeql.yml row of What executes here
+[^security-settings]: SECURITY.md, the paragraph after the table
 [^dependabot-release-tools]: .github/dependabot.yml, the npm entry for the release tools
