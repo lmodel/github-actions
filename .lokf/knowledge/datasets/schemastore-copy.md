@@ -3,11 +3,11 @@ type: Dataset
 id: https://w3id.org/lmodel/github-actions/knowledge/datasets/schemastore-copy
 genre: reference
 title: SchemaStore copy
-description: SchemaStore's `github-workflow.json` and `github-action.json`, the JSON Schemas of a workflow file and an action's metadata file, copied with SchemaStore's LICENSE and NOTICE into `src/github_actions/schema/schemastore/` at commit f7c2f3b; never edited here, compared by tests with the schema, and checked weekly against upstream.
+description: SchemaStore's `github-workflow.json` and `github-action.json`, the JSON Schemas of a workflow file and an action's metadata file, copied with SchemaStore's LICENSE and NOTICE into `src/github_actions/schema/schemastore/` at commit d3a5e81; never edited here, compared by tests with the schema, and checked weekly against upstream.
 resource: src/github_actions/schema/schemastore
 license: Apache-2.0
 source:
-  - https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json
+  - https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json
 sources:
   - id: notice
     resource: NOTICE
@@ -31,7 +31,7 @@ sources:
     title: the exclude list
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T21:21:37Z"
+  at: "2026-12-15T09:01:42Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -40,7 +40,7 @@ verified:
 
 # SchemaStore copy
 
-NOTICE says that `src/github_actions/schema/schemastore/` holds a copy of two files from JSON Schema Store, retrieved from SchemaStore's tree at commit `f7c2f3bcb512651bd980ed6896639ea8ded9ddf0`.[^notice] `github-workflow.json` is the schema of a GitHub Actions workflow file, and `github-action.json` is the schema of an action's metadata file. SchemaStore's own LICENSE and NOTICE sit beside them, copied from the root of the same commit. NOTICE says that every file is identical to its counterpart there, and that the files are licensed under the Apache License 2.0 and carry the notice "JSON Schema Store, Copyright 2015-Current Mads Kristensen and Contributors".
+NOTICE says that `src/github_actions/schema/schemastore/` holds a copy of two files from JSON Schema Store, retrieved from SchemaStore's tree at commit `d3a5e81083376e1595bb4e5f2bc040cc18ba9bac`.[^notice] `github-workflow.json` is the schema of a GitHub Actions workflow file, and `github-action.json` is the schema of an action's metadata file. SchemaStore's own LICENSE and NOTICE sit beside them, copied from the root of the same commit. NOTICE says that every file is identical to its counterpart there, and that the files are licensed under the Apache License 2.0 and carry the notice "JSON Schema Store, Copyright 2015-Current Mads Kristensen and Contributors".
 
 The two schemas give their `$id` as `https://json.schemastore.org/github-workflow.json` and `https://json.schemastore.org/github-action.json`, and are written in JSON Schema draft-07. The README says that the schema header pins the SchemaStore commit they were copied from.
 
@@ -56,7 +56,8 @@ CONTRIBUTING.md says to leave the folder as upstream wrote it, and to replace bo
 - the `GhaActionRuntime` enum differs from SchemaStore's runtimes only by `node12` and `node16`, which SchemaStore still accepts and GitHub's metadata syntax page no longer lists;
 - the `GhaWorkflowInputType` enum holds the input types that SchemaStore lists;
 - the `triggers` pattern admits every event that SchemaStore names;
-- the key pattern for a job, an input, an output or a secret, and the `uses` pattern of a calling job, are SchemaStore's.
+- the key pattern of a job, of a reusable workflow's input, output or secret, and of an action's input or output, and the `uses` pattern of a calling job, are SchemaStore's;
+- each input, output and secret class has a field, by name or alias, for every key that SchemaStore gives the entry, and requires the keys that SchemaStore requires, except a composite action output's `value`, which `GhaActionOutput` cannot require, as it serves every kind of action.
 
 ## The upstream watch
 
@@ -64,5 +65,5 @@ CONTRIBUTING.md says to leave the folder as upstream wrote it, and to replace bo
 
 [^notice]: NOTICE, the section SchemaStore's GitHub Actions schemas, by JSON Schema Store
 [^contributing.md]: CONTRIBUTING.md, the Before opening a pull request checklist
-[^test_schema_rules.py]: tests/test_schema_rules.py, the first six tests
+[^test_schema_rules.py]: tests/test_schema_rules.py, the first seven tests
 [^check_upstream_release.py]: scripts/check_upstream_release.py, the docstring, PINNED_COMMIT, FILES and KNOWN_DIFFERENCES

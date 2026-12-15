@@ -29,14 +29,11 @@ sources:
   - id: test_github_export.py
     resource: tests/test_github_export.py
     title: the tests of the export script
-  - id: changelog.md
-    resource: CHANGELOG.md
-    title: the Unreleased section
   - resource: tests/derive
     title: the fixture repository and the two export files
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T10:47:59Z"
+  at: "2026-12-15T09:01:42Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -47,7 +44,7 @@ verified:
 
 `scripts/derive.py` derives the facts that the github-actions schema describes from a repository's files.[^derive.py] It reads the workflow files under `.github/workflows/` and every `action.yml` or `action.yaml` in the repository, with `yaml.safe_load`. It never runs what the files contain, calls no network and writes nothing, so it is safe on files that a pull request changed.
 
-`scripts/github_export.py` asks GitHub's REST API for what the files cannot say: a repository's rulesets, and the checks that one commit recorded.[^github_export.py] `CHANGELOG.md` lists both comparisons under Unreleased.[^changelog.md]
+`scripts/github_export.py` asks GitHub's REST API for what the files cannot say: a repository's rulesets, and the checks that one commit recorded.[^github_export.py]
 
 ## Run it
 
@@ -148,7 +145,6 @@ SECURITY.md says that neither script runs in a workflow of this repository.[^sec
 
 [^derive.py]: scripts/derive.py, the docstring, the options and the comparisons
 [^github_export.py]: scripts/github_export.py, the docstring and the two commands
-[^changelog.md]: CHANGELOG.md, the Unreleased section
 [^readme.md]: README.md, the Deriving the facts from a repository section
 [^security.md]: SECURITY.md, the What this repository releases section
 [^test_derive.py]: tests/test_derive.py, the twenty-four test functions

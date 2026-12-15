@@ -1,5 +1,15 @@
 # Change Log
 
+## 2026-12-15
+
+* **Changed**: The SchemaStore copy names commit d3a5e81, which NOTICE, the schema header and the upstream watch now pin, and lists the test that holds the input, output and secret classes to SchemaStore's keys.
+* **Changed**: The schema page names the header's new SchemaStore commit, and takes the release terms of the schema copy from CONTRIBUTING.md, where the README now points.
+* **Changed**: The repository ruleset term adds the `repository` target, which the rules module gives an organization's repository policy.
+* **Changed**: The test data page counts 11 valid files and 36 counter-examples, and lists all eleven schema tests.
+* **Changed**: The token permission term and the validation playbook follow `docs/index.md`, which now says that no check holds any scope to the levels GitHub allows it.
+* **Changed**: The REST API reference notes that `GhaRulesetTarget` also cites the organization rules page, for the repository policy target.
+* **Changed**: The derive playbook drops its remark that the changelog lists the comparisons as unreleased, since 0.2.0 released them.
+
 ## 2026-11-15
 
 * **Changed**: The concepts that state the project's Python floor or its test matrix say 3.11, since the project no longer supports Python 3.10.

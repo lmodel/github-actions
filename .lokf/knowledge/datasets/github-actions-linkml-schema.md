@@ -35,6 +35,9 @@ sources:
   - id: readme.md
     resource: README.md
     title: the What it models and Knowledge Trust Ladder (KTL) sections
+  - id: contributing.md
+    resource: CONTRIBUTING.md
+    title: the Releasing (maintainers) section
   - id: project.justfile
     resource: project.justfile
     title: the lokf-adapt recipes and their roots
@@ -45,7 +48,7 @@ sources:
     title: the schema line
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:20:55Z"
+  at: "2026-12-15T09:01:42Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -54,7 +57,7 @@ verified:
 
 # github-actions LinkML schema
 
-`src/github_actions/schema/github_actions.yaml` is the umbrella schema, titled "GitHub Actions workflows, actions and repository rulesets". Its header gives `version: "2026-10-28"`, the date GitHub's documentation pages were read, because those pages are versionless.[^github_actions.yaml] The header's `source` is SchemaStore's tree at commit `f7c2f3bcb512651bd980ed6896639ea8ded9ddf0`, and its annotations pin the same commit, the REST API version `2026-03-10` and the reading date. A comment says that `scripts/check_upstream_release.py` reads the same three pins, and that the release tags are the schema's own versions. The schema declares the prefix `gha:` as `https://w3id.org/lmodel/github-actions/` and the license Apache-2.0.
+`src/github_actions/schema/github_actions.yaml` is the umbrella schema, titled "GitHub Actions workflows, actions and repository rulesets". Its header gives `version: "2026-10-28"`, the date GitHub's documentation pages were read, because those pages are versionless.[^github_actions.yaml] The header's `source` is SchemaStore's tree at commit `d3a5e81083376e1595bb4e5f2bc040cc18ba9bac`, and its annotations pin the same commit, the REST API version `2026-03-10` and the reading date. A comment says that `scripts/check_upstream_release.py` reads the same three pins, and that the release tags are the schema's own versions. The schema declares the prefix `gha:` as `https://w3id.org/lmodel/github-actions/` and the license Apache-2.0.
 
 ## Modules
 
@@ -91,7 +94,7 @@ A LOKF domain schema is a LinkML schema that imports LOKF's `lokf.yaml` and adds
 
 `project.justfile` passes four roots to `lokf adapt`: `GhaWorkflow`, `GhaAction`, `GhaRepositoryRuleset` and `GhaRequiredStatusCheck`. It says that `GhaReusableWorkflow` follows `GhaWorkflow`. It also says that the recipes run the `lokf` that the sidecar's floor pins, 0.9.0 or later, unless `LOKF_CMD` names another.[^project.justfile] The copy's notes say that `lokf adapt` re-rooted the four classes on `lokf:Concept`. It dropped `workflow_uri`, `action_uri`, `ruleset_uri` and `check_uri` for LOKF's `id`, and folded `description` into LOKF's.[^github-actions.yaml] So a concept may name any of the five classes as its `type`, and writes `id` in place of the class's own identifier. The concepts under `workflows/` in this bundle are typed `GhaWorkflow`.
 
-The README lists the five classes for Obsidian users of the KTL Registrar and KTL Curator plugins to add to the *Known LOKF types* setting. It also says that `knowledge-release.yaml` attaches the same copy to a release as `schema-<tag>-github-actions.yaml`, beside the bundle. The workflow attaches it when the bundle has changed since the last release that carries one. The README adds that a release that changes only the schema needs a run by hand with `force`. See [Knowledge Release](../workflows/knowledge-release.md).
+The README lists the five classes for Obsidian users of the KTL Registrar and KTL Curator plugins to add to the *Known LOKF types* setting. It also says that a release carries the copy as `schema-<tag>-github-actions.yaml`, on the terms that CONTRIBUTING.md gives.[^readme.md] CONTRIBUTING.md says that `knowledge-release.yaml` attaches the schema copy and the bundle when the bundle changed, and says to run it with `force` when only the schema changed.[^contributing.md] See [Knowledge Release](../workflows/knowledge-release.md).
 
 [Element names and the shared namespace](../explanations/element-names.md) says why no class, enum or type shares a name with `lokf.yaml` or slsa's copy, and which keys are renamed. The merged copies in `docs/schema/`, the Python models, `project/` and the adapt copy are generated from these files: see [Generated artefacts](generated-artefacts.md).
 
@@ -102,5 +105,6 @@ The README lists the five classes for Obsidian users of the KTL Registrar and KT
 [^github_actions_action.yaml]: src/github_actions/schema/github_actions_action.yaml, the classes and the GhaActionRuntime enum
 [^github_actions_rules.yaml]: src/github_actions/schema/github_actions_rules.yaml, the classes and enums
 [^readme.md]: README.md, the What it models and Knowledge Trust Ladder (KTL) sections
+[^contributing.md]: CONTRIBUTING.md, Releasing (maintainers)
 [^project.justfile]: project.justfile, the knowledge bundle recipes
 [^github-actions.yaml]: .lokf/schema/github-actions.yaml, the notes at the end

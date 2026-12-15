@@ -16,8 +16,7 @@ sources:
     title: the validator tests
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T19:53:06Z"
-  revision: 4c6d307b6b74004e1acabb092ae1ffb14c49c214
+  at: "2026-12-15T09:01:42Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -46,7 +45,7 @@ Neither model checks the rules: that a reusable workflow's triggers include `wor
 ## What no tool checks
 
 - that a list never repeats a key, such as two inputs with the same `input_id` or two jobs with the same `job_id`;
-- that `read-all`, `write-all` or `{}` stands alone in a `permissions` list, and that `id-token` takes `write` or `none`, never `read`;
+- that `read-all`, `write-all` or `{}` stands alone in a `permissions` list, and that a scope takes only the levels GitHub allows it, such as `write` or `none` for `id-token`;
 - that a ruleset whose `requires_check` names a check lists `required_status_checks` among its `rule_types`;
 - that only a composite action's outputs carry an `output_expression`.
 
