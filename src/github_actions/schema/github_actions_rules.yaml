@@ -86,7 +86,8 @@ classes:
     description: >-
       A ruleset: named rules that GitHub enforces on the branches, tags or
       pushes of a repository, or of every repository in an organization or
-      enterprise that it targets.
+      enterprise that it targets. A repository policy targets the repositories
+      themselves.
     see_also:
       - https://docs.github.com/en/rest/repos/rules
       - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
@@ -227,7 +228,10 @@ classes:
         running. A path filter skips the whole run, and a calling job's `if`
         or `needs` skips the call, which GitHub records under the caller's
         name alone, so the required check stays pending and blocks the merge.
-        skip_conditions records each of these.
+        skip_conditions records each of these. A branch filter also skips the
+        run, for a pull request into a branch it leaves out; skip_conditions
+        does not record it, because only a ruleset says which branches need
+        the check.
       - >-
         SLSA's Source track lets an organization carry such a control into a
         Source Verification Summary Attestation as an ORG_SOURCE_ property,
@@ -307,6 +311,7 @@ enums:
     description: What a ruleset applies to, as the REST field `target` names it.
     see_also:
       - https://docs.github.com/en/rest/repos/rules
+      - https://docs.github.com/en/rest/orgs/rules
     permissible_values:
       branch:
         description: Branches; GitHub's default.
@@ -314,6 +319,10 @@ enums:
         description: Tags.
       push:
         description: Pushes, by the files they change.
+      repository:
+        description: >-
+          Repositories, for an organization's repository policy: who may
+          create, delete or transfer them, their names and their visibility.
 
   GhaRulesetEnforcement:
     description: Whether GitHub enforces a ruleset, as the REST field `enforcement` names it.

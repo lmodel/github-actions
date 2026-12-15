@@ -19,7 +19,7 @@ SchemaStore's GitHub Actions schemas, by JSON Schema Store
 
 src/github_actions/schema/schemastore/ holds a copy of two files from
 JSON Schema Store, retrieved from
-https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json
+https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json
 
   github-workflow.json  the schema of a GitHub Actions workflow file
   github-action.json    the schema of an action's metadata file

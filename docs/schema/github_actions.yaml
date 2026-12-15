@@ -2,7 +2,7 @@ name: github_actions
 annotations:
   schemastore_commit:
     tag: schemastore_commit
-    value: f7c2f3bcb512651bd980ed6896639ea8ded9ddf0
+    value: d3a5e81083376e1595bb4e5f2bc040cc18ba9bac
   rest_api_version:
     tag: rest_api_version
     value: '2026-03-10'
@@ -23,7 +23,7 @@ comments:
 - github_actions_core imports only the LinkML types, the workflow and action modules
   import the core, the rules module imports the workflow module, and this file adds
   only the document root, so an importer can take one module.
-source: https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json
+source: https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json
 in_language: en
 see_also:
 - https://lmodel.github.io/github-actions
@@ -448,6 +448,7 @@ enums:
     from_schema: https://w3id.org/lmodel/github-actions/github_actions_rules
     see_also:
     - https://docs.github.com/en/rest/repos/rules
+    - https://docs.github.com/en/rest/orgs/rules
     permissible_values:
       branch:
         text: branch
@@ -458,6 +459,10 @@ enums:
       push:
         text: push
         description: Pushes, by the files they change.
+      repository:
+        text: repository
+        description: 'Repositories, for an organization''s repository policy: who
+          may create, delete or transfer them, their names and their visibility.'
   GhaRulesetEnforcement:
     name: GhaRulesetEnforcement
     definition_uri: https://w3id.org/lmodel/github-actions/GhaRulesetEnforcement
@@ -910,6 +915,9 @@ slots:
     name: ghaWorkflowJob__runs_on
     description: 'The runner labels from the job''s `runs-on`: one label, a list,
       or the `labels` of a group. A runner must carry every one.'
+    comments:
+    - An expression in `runs-on` is kept as written, since GitHub evaluates it only
+      when the job runs.
     from_schema: https://w3id.org/lmodel/github-actions/github_actions_workflow
     see_also:
     - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on
@@ -1822,6 +1830,9 @@ classes:
         name: runs_on
         description: 'The runner labels from the job''s `runs-on`: one label, a list,
           or the `labels` of a group. A runner must carry every one.'
+        comments:
+        - An expression in `runs-on` is kept as written, since GitHub evaluates it
+          only when the job runs.
         see_also:
         - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on
         aliases:
@@ -2009,6 +2020,24 @@ classes:
         range: GhaActionRuntime
         required: true
     class_uri: gha:Action
+    rules:
+    - preconditions:
+        slot_conditions:
+          using:
+            name: using
+            equals_string: composite
+      postconditions:
+        slot_conditions:
+          outputs:
+            name: outputs
+            range_expression:
+              slot_conditions:
+                output_expression:
+                  name: output_expression
+                  value_presence: PRESENT
+      open_world: true
+      description: Each output of a composite action takes its value from an expression,
+        the metadata file's `value` key.
   GhaActionInput:
     name: GhaActionInput
     definition_uri: https://w3id.org/lmodel/github-actions/GhaActionInput
@@ -2067,7 +2096,7 @@ classes:
     definition_uri: https://w3id.org/lmodel/github-actions/GhaRepositoryRuleset
     description: 'A ruleset: named rules that GitHub enforces on the branches, tags
       or pushes of a repository, or of every repository in an organization or enterprise
-      that it targets.'
+      that it targets. A repository policy targets the repositories themselves.'
     comments:
     - SLSA's Source track calls such rules technical controls on protected named references,
       and asks that their meaning be documented and their enforcement recorded in
@@ -2217,7 +2246,9 @@ classes:
       reports success, so its required check passes without running. A path filter
       skips the whole run, and a calling job's `if` or `needs` skips the call, which
       GitHub records under the caller's name alone, so the required check stays pending
-      and blocks the merge. skip_conditions records each of these.
+      and blocks the merge. skip_conditions records each of these. A branch filter
+      also skips the run, for a pull request into a branch it leaves out; skip_conditions
+      does not record it, because only a ruleset says which branches need the check.
     - SLSA's Source track lets an organization carry such a control into a Source
       Verification Summary Attestation as an ORG_SOURCE_ property, whose meaning the
       organization defines; slsa-framework's source-tool emits one as GH_REQUIRED_CHECK_
@@ -2298,6 +2329,6 @@ classes:
     class_uri: gha:RequiredStatusCheck
 metamodel_version: 1.12.0
 source_file: github_actions.yaml
-source_file_date: '2026-11-01T18:10:23'
+source_file_date: '2026-12-15T08:36:25'
 source_file_size: 3314
 

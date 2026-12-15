@@ -1,5 +1,50 @@
 # Change Log
 
+## 2026-12-15
+
+* **Changed**: The derive playbook says that every ruleset a repository's export lists applies to it, and that for `~ALL` a branch filter that leaves out only branches the ruleset excludes still counts as running everywhere, as derive.py now does.
+* **Changed**: The validation playbook lists the composite action's output rule among those the generated models leave unchecked, and says that a counter-example must fail on its one constraint alone, as `docs/index.md` and `tests/test_data.py` now say.
+* **Changed**: Test data says that a counter-example must fail on its one constraint alone, which `tests/test_data.py` now asserts.
+* **Changed**: The derive playbook counts eleven workflow concepts, with those of the CodeQL and Scorecard workflows.
+* **Changed**: The site concept says that the build serves a database of the schema's examples and one of its counter-examples, each with a page under `browse/`, as the site's README says.
+* **Changed**: The release playbook says that the knowledge release attaches the schema copy and the bundle when either changed, and that its `force` input repairs a release's assets, as CONTRIBUTING.md says.
+* **Changed**: The security policy links and references the Scorecard and CodeQL workflow concepts.
+* **Added**: Review a pull request with ktl-docent, from `docent/pull-request-review.md` and its feedback example.
+* **Changed**: The source map adds `docent/`, which the review playbook derives from.
+* **Changed**: Knowledge Librarian is rewritten around its six jobs, its run records and the skill it installs from the pinned ktl package, and drops the changelog item that compaction removed.
+* **Changed**: Knowledge Registrar also checks the run records and reads every confirmation a pull request adds, changes or removes; the concept says so and quotes the workflow for each claim.
+* **Changed**: Knowledge Release also compares the domain schema, and attaches an evidence table and signed provenance; the concept says so and quotes the workflow for each claim.
+* **Changed**: Knowledge sync runs each day, reads the ktl pin in the sidecar's project file and has three jobs, so the concept is rewritten from the workflow and the current CONTRIBUTING.md item.
+* **Changed**: Knowledge website also builds on a change to SPEC.md, keeps a runner's own uv, reads a package index from a variable, and warns when a private repository's site is public; the concept says so.
+* **Changed**: The ShellCheck job runs the runner image's ShellCheck on tracked shell scripts and extensionless shell executables rather than over the whole repository, as its step says.
+* **Changed**: Semantic release installs its tools from a lockfile under `.release/` that pins every package they pull in, so the plan job's install is described from that step.
+* **Changed**: Upstream watch reuses only an issue it opened and cuts a report too long for an issue body, as its reporting script says.
+* **Added**: CodeQL (codeql.yml), the workflow that scans the Python, the JavaScript and the workflows with CodeQL, which had no concept.
+* **Added**: Scorecard (scorecard.yml), the workflow that publishes the repository's OpenSSF Scorecard and adds its findings to code scanning, which had no concept.
+* **Changed**: The source map covers the two new workflows, moves the lint configurations and the ignore file from the left-out list to the rows whose concepts cite them, and leaves the release tools' lockfile folder out as tooling.
+* **Changed**: The derive playbook describes how `--rulesets` finds a required check that stays pending on a branch because no workflow that reports it runs there, as when a branch filter leaves the branch out. It also counts the script's twenty-nine tests.
+* **Changed**: The required status check term adds that a branch filter can leave the check pending without being a skip condition, which derive.py reports with the rulesets, and names the class's `required_by` slot.
+* **Changed**: The reusable workflow term stops counting the repository's workflows, which number eleven, and adds the class's related mapping to lmodel/slsa's `SlsaBuildPlatform`.
+* **Changed**: The upstream pins playbook says that the tests also hold the input, output and secret classes to SchemaStore's keys, and a composite action's outputs to `value`.
+* **Changed**: The security policy adds the Scorecard and CodeQL workflows, Dependabot's monthly updates of the release tools, and what the policy says of the export script.
+* **Changed**: Generated artefacts adds the merged LinkML YAML and the RDF Turtle file under project/, which two recipes write because gen-project does not.
+* **Changed**: The schema concept records GhaAction's rule that each output of a composite action sets `value`, and says that a branch filter can also skip a required check's run without being a recorded skip condition.
+* **Changed**: The SchemaStore copy says that GhaAction's rule requires `value` of a composite action's outputs, as SchemaStore does, where it said the schema could not require it.
+* **Changed**: Test data counts the new counter-example of a composite action's output without `value` and the five new tests of branch filters, and lists GhaAction's rule among the schema checks.
+* **Changed**: Element names cites the schema test for how LinkML merges the three schemas, as the README leaves that out, and drops the claim that the last definition of a name wins silently, which no source states.
+* **Rewrite**: Scope, influences and mappings follows the README's shorter influences and its mappings section, which adds schema.org and lmodel/slsa. The SLSA points that only the schema's comments make are cited from those comments.
+* **Changed**: The build type page adds the related mapping of GhaReusableWorkflow to lmodel/slsa's SlsaBuildPlatform, and points the action module's footnote at the comment it quotes.
+* **Changed**: The metadata syntax page quotes the README's line on actions as it reads.
+* **Changed**: The workflow syntax page says, as the README does, that GhaReusableWorkflow comes from the reusable workflows page.
+* **Changed**: The site concept says that the build script needs npm as well as bash, git and uv, because it fetches the pages' libraries from the npm registry.
+* **Changed**: The SchemaStore copy names commit d3a5e81, which NOTICE, the schema header and the upstream watch now pin, and lists the test that holds the input, output and secret classes to SchemaStore's keys.
+* **Changed**: The schema page names the header's new SchemaStore commit, and takes the release terms of the schema copy from CONTRIBUTING.md, where the README now points.
+* **Changed**: The repository ruleset term adds the `repository` target, which the rules module gives an organization's repository policy.
+* **Changed**: The test data page counts 11 valid files and 36 counter-examples, and lists all eleven schema tests.
+* **Changed**: The token permission term and the validation playbook follow `docs/index.md`, which now says that no check holds any scope to the levels GitHub allows it.
+* **Changed**: The REST API reference notes that `GhaRulesetTarget` also cites the organization rules page, for the repository policy target.
+* **Changed**: The derive playbook drops its remark that the changelog lists the comparisons as unreleased, since 0.2.0 released them.
+
 ## 2026-11-15
 
 * **Changed**: The concepts that state the project's Python floor or its test matrix say 3.11, since the project no longer supports Python 3.10.

@@ -29,14 +29,18 @@ sources:
   - id: semantic-release.yml
     resource: .github/workflows/semantic-release.yml
     title: the header comment, the on key and both jobs
+    excerpt: "Computes the next version for this repository from Conventional Commits on # `main`, and promotes CHANGELOG.md's ... heading via .github/scripts/changelog-release.mjs. It then tags the commit # and publishes a GitHub Release built from that same text."
+  - id: semantic-release-lockfile
+    resource: .github/workflows/semantic-release.yml
+    title: the comment above the install step
+    excerpt: ".release/package-lock.json pins the release tools and every # package they pull in, and Dependabot keeps it current."
   - resource: .releaserc.json
     title: the plugins and release rules
   - resource: .github/scripts/changelog-release.mjs
     title: the three commands
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T19:53:06Z"
-  revision: 9e5861ab5d13ea0b34600f4339557226b1dddc15
+  at: "2026-12-15T13:06:28Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -49,7 +53,7 @@ verified:
 
 ## The plan job, on a pull request
 
-The `plan` job has `contents: read` and writes nothing. It installs pinned semantic-release packages with `--ignore-scripts`, and decides whether the commits would release: a `feat`, `fix` or `security` commit, or one marked breaking. When they would, it refuses to go on without a `v*` tag, refuses an empty Unreleased section, and refuses a pull request title without a releasing type, since a squash merge takes its subject from the title. Last, it previews the release with `semantic-release --dry-run`. A comment says that the `edited` type is there so that retitling a pull request reruns the title check.
+The `plan` job has `contents: read` and writes nothing. It installs the release tools from `.release/package-lock.json` with `npm ci` and `--ignore-scripts`. A comment says that the lockfile pins the tools and every package they pull in, and that Dependabot keeps it current.[^semantic-release-lockfile] The job then decides whether the commits would release: a `feat`, `fix` or `security` commit, or one marked breaking. When they would, it refuses to go on without a `v*` tag, refuses an empty Unreleased section, and refuses a pull request title without a releasing type, since a squash merge takes its subject from the title. Last, it previews the release with `semantic-release --dry-run`. A comment says that the `edited` type is there so that retitling a pull request reruns the title check.
 
 ## The release job, on a push to main
 
@@ -58,3 +62,4 @@ The `release` job runs in the `release` GitHub Environment with `contents: write
 A header comment asks that required reviewers be configured on the `release` Environment in the repository's settings, or every qualifying merge to `main` cuts a release with no human step. [Release the schema](../playbooks/release.md) gives the whole procedure.
 
 [^semantic-release.yml]: .github/workflows/semantic-release.yml, the header comment, the on key and both jobs
+[^semantic-release-lockfile]: .github/workflows/semantic-release.yml, the comment above the install step

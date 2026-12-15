@@ -22,12 +22,11 @@ sources:
     title: the permission pattern test
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T19:53:06Z"
-  revision: 4e47f1efc96b84011e7016edd847a71bfc692a33
+  at: "2026-12-15T09:01:42Z"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # GITHUB_TOKEN permission
@@ -41,7 +40,7 @@ The workflow module's `gha_permission` type is one grant of access to a workflow
 
 ## What no tool checks
 
-`docs/index.md` says that no tool checks that `read-all`, `write-all` or `{}` stands alone in a list, or that `id-token` takes `write` or `none`, never `read`. It adds that the Pydantic models do not check the type's pattern, and that `linkml-validate` accepts a permission followed by one line break.[^docs-index.md]
+`docs/index.md` says that no tool checks that `read-all`, `write-all` or `{}` stands alone in a list, or that a scope takes only the levels GitHub allows it, such as `write` or `none` for `id-token`. It adds that the Pydantic models do not check the type's pattern, and that `linkml-validate` accepts a permission followed by one line break.[^docs-index.md]
 
 ## In this repository
 

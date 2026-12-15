@@ -65,6 +65,27 @@ classes:
       outputs:
         description: The outputs under the metadata file's `outputs` key.
         range: GhaActionOutput
+    rules:
+      # open_world keeps `outputs` optional: without it, gen-json-schema makes
+      # every slot of a postcondition a required property. The rule has no
+      # elseconditions, because GitHub's runner accepts `value` on any
+      # action's output, though SchemaStore forbids it outside a composite
+      # action.
+      - description: >-
+          Each output of a composite action takes its value from an
+          expression, the metadata file's `value` key.
+        open_world: true
+        preconditions:
+          slot_conditions:
+            using:
+              equals_string: composite
+        postconditions:
+          slot_conditions:
+            outputs:
+              range_expression:
+                slot_conditions:
+                  output_expression:
+                    value_presence: PRESENT
     attributes:
       action_uri:
         identifier: true

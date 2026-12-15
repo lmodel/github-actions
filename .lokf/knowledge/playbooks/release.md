@@ -12,6 +12,10 @@ sources:
   - id: contributing.md
     resource: CONTRIBUTING.md
     title: Releasing (maintainers)
+  - id: contributing-release-dispatch
+    resource: CONTRIBUTING.md
+    title: the item on the release in Releasing (maintainers)
+    excerpt: Once `KNOWLEDGE_RELEASE_ENABLED` is `true`, it dispatches `.github/workflows/knowledge-release.yaml`, which attaches the schema copy and the bundle when either changed since the newest release that carries them. Its `force` input skips that comparison, to repair a release's assets.
   - id: pyproject.toml
     resource: pyproject.toml
     title: the project name, the comment on PyPI and the versioning settings
@@ -30,11 +34,11 @@ sources:
     title: the check, notes and promote commands
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T21:21:37Z"
+  at: "2026-12-15T13:06:44Z"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # Release the schema
@@ -51,7 +55,7 @@ CONTRIBUTING.md's Releasing section and the [Semantic release](../workflows/sema
 
 1. Write the change under `## [Unreleased]` in `CHANGELOG.md` as you go. The release refuses an empty section, through `node .github/scripts/changelog-release.mjs check`.
 2. Type the commit with Conventional Commits for what the change is. Only `feat:`, `fix:`, `security:` and a breaking `!` start a release, and other types leave their entries for the next release that does. When a pull request would release, give it a releasing type in its title too, since a squash merge takes its subject from the title.
-3. Merge to `main`. semantic-release retitles the section to `## [X.Y.Z] - YYYY-MM-DD`, commits `CHANGELOG.md`, tags `vX.Y.Z` and publishes the GitHub Release with the section's text as its notes. Once the repository variable `KNOWLEDGE_RELEASE_ENABLED` is `true`, it then dispatches [Knowledge Release](../workflows/knowledge-release.md) for the tag, which attaches the schema copy and the bundle when the bundle changed. Run that workflow by hand with `force` when only the schema changed.
+3. Merge to `main`. semantic-release retitles the section to `## [X.Y.Z] - YYYY-MM-DD`, commits `CHANGELOG.md`, tags `vX.Y.Z` and publishes the GitHub Release with the section's text as its notes. Once the repository variable `KNOWLEDGE_RELEASE_ENABLED` is `true`, it then dispatches [Knowledge Release](../workflows/knowledge-release.md) for the tag, which attaches the schema copy and the bundle when either changed since the newest release that carries them. Its `force` input skips that comparison, to repair a release's assets.[^contributing-release-dispatch]
 
 ## Staying below 1.0.0
 
@@ -62,3 +66,4 @@ CONTRIBUTING.md's Releasing section and the [Semantic release](../workflows/sema
 [^changelog.md]: CHANGELOG.md, the paragraph on the v0.0.0 tag
 [^releaserc.json]: .releaserc.json, releaseRules and the git plugin's message
 [^security.md]: SECURITY.md, the paragraph after the table
+[^contributing-release-dispatch]: CONTRIBUTING.md, the item on the release in Releasing (maintainers)

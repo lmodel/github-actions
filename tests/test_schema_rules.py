@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import re
+from functools import cache
 from pathlib import Path
 
 import yaml
@@ -17,10 +18,26 @@ WORKFLOW_JSON = json.loads(
 ACTION_JSON = json.loads(
     (SCHEMA_DIR / "schemastore" / "github-action.json").read_text()
 )
+# The object form of `on.workflow_call`, which declares a reusable
+# workflow's inputs, outputs and secrets.
+WORKFLOW_CALL = WORKFLOW_JSON["properties"]["on"]["oneOf"][2]["properties"][
+    "workflow_call"
+]["oneOf"][1]
 
 # Runtimes SchemaStore's schema still accepts but GitHub's metadata syntax
 # page no longer lists. The schema leaves them out on purpose.
 RETIRED_RUNTIMES = {"node12", "node16"}
+
+
+@cache
+def _view():
+    return SchemaView(str(SCHEMA))
+
+
+def _entry(spec):
+    """The schema of each entry of a map whose keys follow one pattern."""
+    (entry,) = spec["patternProperties"].values()
+    return entry
 
 
 def _watch():
@@ -51,7 +68,7 @@ def test_header_pins_match_the_watch():
 
 def test_permission_pattern_admits_every_scope_schemastore_lists():
     """Every scope and level SchemaStore's schema accepts is a valid grant."""
-    sv = SchemaView(str(SCHEMA))
+    sv = _view()
     pattern = _pattern(sv, "permissions", "GhaWorkflow")
     assert pattern.pattern == _pattern(sv, "job_permissions", "GhaWorkflowJob").pattern
     defs = WORKFLOW_JSON["definitions"]
@@ -66,8 +83,7 @@ def test_permission_pattern_admits_every_scope_schemastore_lists():
 
 def test_runtimes_are_schemastores_less_the_retired():
     """The runtime enumeration differs from SchemaStore's only by the retired ones."""
-    sv = SchemaView(str(SCHEMA))
-    ours = set(sv.get_enum("GhaActionRuntime").permissible_values)
+    ours = set(_view().get_enum("GhaActionRuntime").permissible_values)
     defs = ACTION_JSON["definitions"]
     theirs = set(defs["runs-javascript"]["properties"]["using"]["enum"])
     theirs |= {
@@ -80,20 +96,15 @@ def test_runtimes_are_schemastores_less_the_retired():
 
 def test_input_types_are_schemastores():
     """A reusable workflow's input takes the types SchemaStore's schema lists."""
-    sv = SchemaView(str(SCHEMA))
-    call = WORKFLOW_JSON["properties"]["on"]["oneOf"][2]["properties"]["workflow_call"][
-        "oneOf"
-    ][1]
-    inputs = next(iter(call["properties"]["inputs"]["patternProperties"].values()))
-    assert set(sv.get_enum("GhaWorkflowInputType").permissible_values) == set(
+    inputs = _entry(WORKFLOW_CALL["properties"]["inputs"])
+    assert set(_view().get_enum("GhaWorkflowInputType").permissible_values) == set(
         inputs["properties"]["type"]["enum"]
     )
 
 
 def test_trigger_pattern_admits_every_event_schemastore_lists():
     """Every event SchemaStore's schema names is a valid trigger."""
-    sv = SchemaView(str(SCHEMA))
-    pattern = _pattern(sv, "triggers", "GhaWorkflow")
+    pattern = _pattern(_view(), "triggers", "GhaWorkflow")
     events = set(WORKFLOW_JSON["definitions"]["event"]["enum"])
     events |= set(WORKFLOW_JSON["properties"]["on"]["oneOf"][2]["properties"])
     for event in events:
@@ -102,26 +113,65 @@ def test_trigger_pattern_admits_every_event_schemastore_lists():
 
 def test_key_and_uses_patterns_are_schemastores():
     """Job, input, output and secret keys, and a job's uses, follow SchemaStore's patterns."""
-    sv = SchemaView(str(SCHEMA))
-    call = WORKFLOW_JSON["properties"]["on"]["oneOf"][2]["properties"]["workflow_call"][
-        "oneOf"
-    ][1]
-    for section in ("inputs", "outputs", "secrets"):
-        (key,) = call["properties"][section]["patternProperties"]
+    sv = _view()
+    maps = [WORKFLOW_CALL["properties"][s] for s in ("inputs", "outputs", "secrets")]
+    maps += [WORKFLOW_JSON["properties"]["jobs"], ACTION_JSON["properties"]["inputs"]]
+    maps += [ACTION_JSON["definitions"][d] for d in ("outputs", "outputs-composite")]
+    for spec in maps:
+        (key,) = spec["patternProperties"]
         assert sv.get_type("gha_identifier").pattern == key
-    (key,) = WORKFLOW_JSON["properties"]["jobs"]["patternProperties"]
-    assert sv.get_type("gha_identifier").pattern == key
     uses = WORKFLOW_JSON["definitions"]["reusableWorkflowCallJob"]["properties"][
         "uses"
     ]["pattern"]
     assert _pattern(sv, "calls", "GhaWorkflowJob").pattern == uses
 
 
+def test_entry_classes_hold_schemastores_keys():
+    """An input, output or secret class has a field for every key SchemaStore
+    gives the entry, by name or alias, and requires the keys SchemaStore
+    requires. GhaActionOutput serves every kind of action, so GhaAction's rule
+    requires `value` of a composite action's outputs, as SchemaStore does."""
+    sv = _view()
+    composite = _entry(ACTION_JSON["definitions"]["outputs-composite"])
+    assert ACTION_JSON["if"]["properties"]["runs"]["properties"]["using"] == {
+        "const": "composite"
+    }
+    assert ACTION_JSON["then"]["properties"]["outputs"] == {
+        "$ref": "#/definitions/outputs-composite"
+    }
+    (rule,) = sv.get_class("GhaAction").rules
+    assert rule.preconditions.slot_conditions["using"].equals_string == "composite"
+    member = rule.postconditions.slot_conditions["outputs"].range_expression
+    assert member.slot_conditions["output_expression"].value_presence == "PRESENT"
+    cases = [
+        ("GhaWorkflowInput", _entry(WORKFLOW_CALL["properties"]["inputs"])),
+        ("GhaWorkflowOutput", _entry(WORKFLOW_CALL["properties"]["outputs"])),
+        ("GhaWorkflowSecret", _entry(WORKFLOW_CALL["properties"]["secrets"])),
+        ("GhaActionInput", _entry(ACTION_JSON["properties"]["inputs"])),
+        ("GhaActionOutput", _entry(ACTION_JSON["definitions"]["outputs"])),
+        ("GhaActionOutput", composite),
+    ]
+    for cls, entry in cases:
+        slots = sv.class_induced_slots(cls)
+        fields = {key: s.name for s in slots for key in [s.name, *s.aliases]}
+        assert set(entry["properties"]) <= fields.keys(), cls
+        # The entry's key, a gha_identifier, is the map key, not a property.
+        ours = {s.name for s in slots if s.required and s.range != "gha_identifier"}
+        theirs = {fields[key] for key in entry.get("required", [])}
+        if entry is composite:
+            # GhaAction's rule, checked above, requires it instead.
+            theirs.remove("output_expression")
+        assert ours == theirs, cls
+
+
 # What a host imports beside this schema's adapt copy: LOKF's schema, pinned
 # by the sidecar, and lmodel/slsa's adapt copy, the schema-v0.9.0-slsa.yaml
 # asset of slsa's v0.9.0 release, checked against its .sha256 and attestation.
 COPY = ROOT / ".lokf" / "schema" / "github-actions.yaml"
-NEIGHBOURS = (ROOT / ".lokf" / "schema" / "lokf.yaml", ROOT / "tests" / "neighbours" / "slsa.yaml")
+NEIGHBOURS = (
+    ROOT / ".lokf" / "schema" / "lokf.yaml",
+    ROOT / "tests" / "neighbours" / "slsa.yaml",
+)
 ELEMENT_KINDS = ("classes", "enums", "types", "subsets")
 
 
@@ -209,7 +259,7 @@ def test_inverses_point_back():
     """Each slot that names an inverse ranges over the inverse's domain, and
     the inverse ranges over the slot's, so the pair joins the same two
     classes from either end."""
-    sv = SchemaView(str(SCHEMA))
+    sv = _view()
     pairs = [slot for slot in sv.all_slots().values() if slot.inverse]
     assert pairs
     for slot in pairs:

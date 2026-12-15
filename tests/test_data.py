@@ -54,10 +54,11 @@ def test_valid_data_files_validate(filepath):
 
 @pytest.mark.parametrize("filepath", INVALID_EXAMPLE_FILES)
 def test_invalid_data_files_fail(filepath):
-    """Every counter-example fails the validator."""
+    """Every counter-example fails the validator, on the one constraint it
+    breaks, so a second problem cannot hide that constraint's loss."""
     report = validate(
         yaml.safe_load(Path(filepath).read_text()),
         str(SCHEMA),
         Path(filepath).stem.split("-")[0],
     )
-    assert report.results
+    assert len(report.results) == 1, [r.message for r in report.results]

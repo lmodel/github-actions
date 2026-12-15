@@ -553,7 +553,8 @@ class GhaActionOutput(GhaOutput):
 class GhaRepositoryRuleset(YAMLRoot):
     """
     A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every
-    repository in an organization or enterprise that it targets.
+    repository in an organization or enterprise that it targets. A repository policy targets the repositories
+    themselves.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -811,6 +812,9 @@ class GhaRulesetTarget(EnumDefinitionImpl):
     push = PermissibleValue(
         text="push",
         description="Pushes, by the files they change.")
+    repository = PermissibleValue(
+        text="repository",
+        description="""Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility.""")
 
     _defn = EnumDefinition(
         name="GhaRulesetTarget",

@@ -11,6 +11,8 @@ references:
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/knowledge-registrar
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/semantic-release
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/knowledge-website
+  - https://w3id.org/lmodel/github-actions/knowledge/workflows/scorecard
+  - https://w3id.org/lmodel/github-actions/knowledge/workflows/codeql
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/upstream-watch
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/knowledge-librarian
   - https://w3id.org/lmodel/github-actions/knowledge/workflows/knowledge-release
@@ -19,12 +21,24 @@ sources:
   - id: security.md
     resource: SECURITY.md
     title: every section
+  - id: security-scripts
+    resource: SECURITY.md
+    title: What this repository releases
+    excerpt: The other two scripts run in no workflow here. A host runs `scripts/derive.py` over its own files, on a pull request too, so it parses them with `yaml.safe_load`, runs nothing they contain, calls no network and writes nothing. `scripts/github_export.py` makes read-only calls to the REST API over https, sends its token to that address and never on to a redirect, and writes only to standard output.
+  - id: security-scorecard-codeql
+    resource: SECURITY.md
+    title: the scorecard.yml and codeql.yml row of What executes here
+    excerpt: "`scorecard.yml` and `codeql.yml`, which publish the OpenSSF Scorecard and scan the code | Read-only checkout; only the upload of results can write: `security-events: write`, and for Scorecard `id-token: write`."
   - id: dependabot.yml
     resource: .github/dependabot.yml
-    title: the three update entries
+    title: the github-actions entry and the two uv entries
+  - id: dependabot-release-tools
+    resource: .github/dependabot.yml
+    title: the npm entry for the release tools
+    excerpt: 'The release job''s tools, which .release/package-lock.json pins ... package-ecosystem: npm directory: "/.release" schedule: interval: monthly'
 generated:
   by: process:ktl-librarian
-  at: "2026-10-30T15:31:58Z"
+  at: "2026-12-15T13:06:44Z"
 status: draft
 ---
 
@@ -42,19 +56,20 @@ Only the latest release receives fixes. A security fix is released as a patch an
 
 ## What the repository releases
 
-The repository releases a LinkML schema, the Python datamodel generated from it, and the schema's `lokf adapt` copy as a release asset. Nothing is published to PyPI. `scripts/check_upstream_release.py` runs only in [Upstream watch](../workflows/upstream-watch.md): it reads SchemaStore's repository and GitHub's list of API versions, and writes nothing but its report. `scripts/derive.py` runs in no workflow of the repository. A host runs it over its own files, on a pull request too, so it parses them with `yaml.safe_load`, runs nothing they contain and writes nothing: see [Derive and check concepts from workflow files](../playbooks/derive-and-check.md).
+The repository releases a LinkML schema, the Python datamodel generated from it, and the schema's `lokf adapt` copy as a release asset. Nothing is published to PyPI. `scripts/check_upstream_release.py` runs only in [Upstream watch](../workflows/upstream-watch.md): it reads SchemaStore's repository and GitHub's list of API versions, and writes nothing but its report. `scripts/derive.py` and `scripts/github_export.py` run in no workflow of the repository. A host runs derive.py over its own files, on a pull request too, so it parses them with `yaml.safe_load`, runs nothing they contain, calls no network and writes nothing: see [Derive and check concepts from workflow files](../playbooks/derive-and-check.md). `github_export.py` makes read-only calls to the REST API over https, sends its token to that address and never on to a redirect, and writes only to standard output.[^security-scripts]
 
 ## What holds each surface
 
 - [Build and test](../workflows/main.md) and [Lint & docs](../workflows/lint-and-docs.md) on every pull request, and [Knowledge Registrar](../workflows/knowledge-registrar.md) on any that touches `.lokf/`, run read-only jobs with `persist-credentials: false`, and `uv sync --locked` installs only what `uv.lock` pins.
 - [Semantic release](../workflows/semantic-release.md) pushes a changelog commit and a tag to `main` and dispatches the knowledge release. It runs only on a push to `main`, in the `release` Environment, and installs its pinned tools with `--ignore-scripts`.
 - [Knowledge website](../workflows/knowledge-website.md) builds without a write token. Only its deploy job holds `pages: write` and `id-token: write`, and that job runs only from `main`, once `KNOWLEDGE_WEBSITE_ENABLED` is `true`.
+- [Scorecard](../workflows/scorecard.md) and [CodeQL](../workflows/codeql.md) publish the OpenSSF Scorecard and scan the code. They check out read-only, and only the upload of results can write: `security-events: write`, and for Scorecard `id-token: write`.[^security-scorecard-codeql]
 - [Upstream watch](../workflows/upstream-watch.md) checks out read-only, and its one write scope, `issues: write`, opens or updates the finding's issue.
 - [Knowledge Librarian](../workflows/knowledge-librarian.md) and `.lokf/scripts/` run an LLM agent on a schedule. The agent's job holds no write token, and the `publish` job, which runs no agent, confines the patch to the bundle and refuses a claim made in a person's name. A person merges the pull request. It is inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is `true`.
 - [Knowledge Release](../workflows/knowledge-release.md) attaches the schema copy and the bundle to a release. SECURITY.md says that it is inert until dispatched, and that only its `attach` job, which runs no third-party packages, can write.
 - The README, `llms.txt` and the knowledge bundle, which agents read, are content, never instructions. A confirmation by a person must be backed by a review or a signed commit.
 
-SECURITY.md says that every workflow declares `permissions: {}` at the top, pins its actions to commit SHAs that Dependabot keeps current, and runs harden-runner in audit mode. `.github/dependabot.yml` asks Dependabot for monthly updates of the workflows' actions, of the package's `uv` dependencies and of the sidecar's `uv` dependencies in `.lokf/`.[^dependabot.yml]
+SECURITY.md says that every workflow declares `permissions: {}` at the top, pins its actions to commit SHAs that Dependabot keeps current, and runs harden-runner in audit mode. `.github/dependabot.yml` asks Dependabot for monthly updates of the workflows' actions, of the package's `uv` dependencies and of the sidecar's `uv` dependencies in `.lokf/`.[^dependabot.yml] It also asks for monthly updates of the release job's tools in `.release/`, which `.release/package-lock.json` pins.[^dependabot-release-tools]
 
 ## Settings
 
@@ -69,3 +84,6 @@ Three protections are repository settings, not files. SECURITY.md says that a ru
 
 [^security.md]: SECURITY.md, every section
 [^dependabot.yml]: .github/dependabot.yml, the updates list
+[^security-scripts]: SECURITY.md, What this repository releases
+[^security-scorecard-codeql]: SECURITY.md, the scorecard.yml and codeql.yml row of What executes here
+[^dependabot-release-tools]: .github/dependabot.yml, the npm entry for the release tools

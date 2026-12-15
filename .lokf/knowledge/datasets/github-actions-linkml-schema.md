@@ -29,12 +29,27 @@ sources:
   - id: github_actions_action.yaml
     resource: src/github_actions/schema/github_actions_action.yaml
     title: the action module
+  - id: github_actions_action-composite-outputs
+    resource: src/github_actions/schema/github_actions_action.yaml
+    title: the description of the GhaAction rule
+    excerpt: Each output of a composite action takes its value from an expression, the metadata file's `value` key.
+  - id: github_actions_action-no-else
+    resource: src/github_actions/schema/github_actions_action.yaml
+    title: the comment above the GhaAction rule
+    excerpt: "The rule has no # elseconditions, because GitHub's runner accepts `value` on any # action's output, though SchemaStore forbids it outside a composite # action."
   - id: github_actions_rules.yaml
     resource: src/github_actions/schema/github_actions_rules.yaml
     title: the rules module
+  - id: github_actions_rules-branch-filter
+    resource: src/github_actions/schema/github_actions_rules.yaml
+    title: the GhaRequiredStatusCheck comment on what skips a check
+    excerpt: A branch filter also skips the run, for a pull request into a branch it leaves out; skip_conditions does not record it, because only a ruleset says which branches need the check.
   - id: readme.md
     resource: README.md
     title: the What it models and Knowledge Trust Ladder (KTL) sections
+  - id: contributing.md
+    resource: CONTRIBUTING.md
+    title: the Releasing (maintainers) section
   - id: project.justfile
     resource: project.justfile
     title: the lokf-adapt recipes and their roots
@@ -45,16 +60,16 @@ sources:
     title: the schema line
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:20:55Z"
+  at: "2026-12-15T13:06:06Z"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # github-actions LinkML schema
 
-`src/github_actions/schema/github_actions.yaml` is the umbrella schema, titled "GitHub Actions workflows, actions and repository rulesets". Its header gives `version: "2026-10-28"`, the date GitHub's documentation pages were read, because those pages are versionless.[^github_actions.yaml] The header's `source` is SchemaStore's tree at commit `f7c2f3bcb512651bd980ed6896639ea8ded9ddf0`, and its annotations pin the same commit, the REST API version `2026-03-10` and the reading date. A comment says that `scripts/check_upstream_release.py` reads the same three pins, and that the release tags are the schema's own versions. The schema declares the prefix `gha:` as `https://w3id.org/lmodel/github-actions/` and the license Apache-2.0.
+`src/github_actions/schema/github_actions.yaml` is the umbrella schema, titled "GitHub Actions workflows, actions and repository rulesets". Its header gives `version: "2026-10-28"`, the date GitHub's documentation pages were read, because those pages are versionless.[^github_actions.yaml] The header's `source` is SchemaStore's tree at commit `d3a5e81083376e1595bb4e5f2bc040cc18ba9bac`, and its annotations pin the same commit, the REST API version `2026-03-10` and the reading date. A comment says that `scripts/check_upstream_release.py` reads the same three pins, and that the release tags are the schema's own versions. The schema declares the prefix `gha:` as `https://w3id.org/lmodel/github-actions/` and the license Apache-2.0.
 
 ## Modules
 
@@ -73,13 +88,13 @@ The umbrella adds only the tree root, `GhaDocument`, which holds the workflows, 
 - **`GhaReusableWorkflow`** is a `GhaWorkflow` whose triggers include `workflow_call`. It records the inputs, outputs and secrets under `on.workflow_call`, and names each secret without its value. See [Reusable workflow](../glossary/reusable-workflow.md).
 - **`GhaAction`** records the path of an action's `action.yml` or `action.yaml`, the inputs and outputs it declares, and the runtime that executes it (`using`). The metadata file's name and description are the concept's `title` and `description`, so the class adds neither.
 - **`GhaRepositoryRuleset`** records a ruleset's target, its enforcement, the refs it includes and excludes, its bypass actors, the type of each rule it holds and the status checks it requires. Of the rules' parameters, only those of `required_status_checks` are modelled. See [Repository ruleset](../glossary/repository-ruleset.md).
-- **`GhaRequiredStatusCheck`** records the context a check run must report and the app it must come from. It also records the path of job ids from the top-level workflow's job to the job that reports it, what can skip that job, and `emitted_by`, the workflow whose job reports it. See [Required status check](../glossary/required-status-check.md).
+- **`GhaRequiredStatusCheck`** records the context a check run must report and the app it must come from. It also records the path of job ids from the top-level workflow's job to the job that reports it, what can skip that job (`skip_conditions`), and `emitted_by`, the workflow whose job reports it. A branch filter also skips the run for a pull request into a branch it leaves out, but `skip_conditions` does not record it, because only a ruleset says which branches need the check.[^github_actions_rules-branch-filter] See [Required status check](../glossary/required-status-check.md).
 
 The schema requires `triggers`, `workflow_path` and `jobs` on a workflow, `action_path` and `using` on an action, `ruleset_target` and `enforcement` on a ruleset, and `check_context` on a required check. The README says that `workflow_path`, `workflow_repository` and `runner_environment` are written as GitHub's [build type](../references/github-build-type.md) for SLSA provenance writes them.[^readme.md]
 
 ## Rules and patterns
 
-`GhaWorkflowJob` carries two rules: a job that calls a reusable workflow names no runner labels, and it names no runner group. `GhaReusableWorkflow` requires `workflow_call` among its triggers. Patterns hold the keys (`gha_identifier`), the grants (`gha_permission`), event names, rule types, actor types and bypass modes. For each of the last five, a comment says that a pattern stands in for an enumeration because GitHub adds values. [Validate data against the schema](../playbooks/validate-data.md) says which tool checks what.
+`GhaWorkflowJob` carries two rules: a job that calls a reusable workflow names no runner labels, and it names no runner group. `GhaAction` carries one: each output of a composite action takes its value from an expression, the metadata file's `value` key, which the schema records as `output_expression`.[^github_actions_action-composite-outputs] The rule has no `elseconditions`, because GitHub's runner accepts `value` on any action's output, though SchemaStore forbids it outside a composite action.[^github_actions_action-no-else] `GhaReusableWorkflow` requires `workflow_call` among its triggers. Patterns hold the keys (`gha_identifier`), the grants (`gha_permission`), event names, rule types, actor types and bypass modes. For each of the last five, a comment says that a pattern stands in for an enumeration because GitHub adds values. [Validate data against the schema](../playbooks/validate-data.md) says which tool checks what.
 
 ## Mappings
 
@@ -91,7 +106,7 @@ A LOKF domain schema is a LinkML schema that imports LOKF's `lokf.yaml` and adds
 
 `project.justfile` passes four roots to `lokf adapt`: `GhaWorkflow`, `GhaAction`, `GhaRepositoryRuleset` and `GhaRequiredStatusCheck`. It says that `GhaReusableWorkflow` follows `GhaWorkflow`. It also says that the recipes run the `lokf` that the sidecar's floor pins, 0.9.0 or later, unless `LOKF_CMD` names another.[^project.justfile] The copy's notes say that `lokf adapt` re-rooted the four classes on `lokf:Concept`. It dropped `workflow_uri`, `action_uri`, `ruleset_uri` and `check_uri` for LOKF's `id`, and folded `description` into LOKF's.[^github-actions.yaml] So a concept may name any of the five classes as its `type`, and writes `id` in place of the class's own identifier. The concepts under `workflows/` in this bundle are typed `GhaWorkflow`.
 
-The README lists the five classes for Obsidian users of the KTL Registrar and KTL Curator plugins to add to the *Known LOKF types* setting. It also says that `knowledge-release.yaml` attaches the same copy to a release as `schema-<tag>-github-actions.yaml`, beside the bundle. The workflow attaches it when the bundle has changed since the last release that carries one. The README adds that a release that changes only the schema needs a run by hand with `force`. See [Knowledge Release](../workflows/knowledge-release.md).
+The README lists the five classes for Obsidian users of the KTL Registrar and KTL Curator plugins to add to the *Known LOKF types* setting. It also says that a release carries the copy as `schema-<tag>-github-actions.yaml`, on the terms that CONTRIBUTING.md gives.[^readme.md] CONTRIBUTING.md says that `knowledge-release.yaml` attaches the schema copy and the bundle when the bundle changed, and says to run it with `force` when only the schema changed.[^contributing.md] See [Knowledge Release](../workflows/knowledge-release.md).
 
 [Element names and the shared namespace](../explanations/element-names.md) says why no class, enum or type shares a name with `lokf.yaml` or slsa's copy, and which keys are renamed. The merged copies in `docs/schema/`, the Python models, `project/` and the adapt copy are generated from these files: see [Generated artefacts](generated-artefacts.md).
 
@@ -101,6 +116,10 @@ The README lists the five classes for Obsidian users of the KTL Registrar and KT
 [^github_actions_workflow.yaml]: src/github_actions/schema/github_actions_workflow.yaml, the classes, types and enums
 [^github_actions_action.yaml]: src/github_actions/schema/github_actions_action.yaml, the classes and the GhaActionRuntime enum
 [^github_actions_rules.yaml]: src/github_actions/schema/github_actions_rules.yaml, the classes and enums
+[^github_actions_rules-branch-filter]: src/github_actions/schema/github_actions_rules.yaml, the GhaRequiredStatusCheck comment on what skips a check
+[^github_actions_action-composite-outputs]: src/github_actions/schema/github_actions_action.yaml, the description of the GhaAction rule
+[^github_actions_action-no-else]: src/github_actions/schema/github_actions_action.yaml, the comment above the GhaAction rule
 [^readme.md]: README.md, the What it models and Knowledge Trust Ladder (KTL) sections
+[^contributing.md]: CONTRIBUTING.md, Releasing (maintainers)
 [^project.justfile]: project.justfile, the knowledge bundle recipes
 [^github-actions.yaml]: .lokf/schema/github-actions.yaml, the notes at the end

@@ -17,11 +17,12 @@
 	skos:exactMatch "gha:Action"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_action"^^xsd:anyURI ;
 	skos:note "SLSA counts the actions a build runs among its steps, which the tenant defines; an action is never a build's trust boundary, as a reusable workflow that signs provenance is." , "The mapping to schema.org is this project's own: an action is code in a repository, of which schema.org's SoftwareSourceCode is the broader term." , "The metadata file's name and description are the concept's title and description in a knowledge bundle, so the class adds neither." ;
+	sh:rule _:c14n26 ;
 	linkml:attributes <https://w3id.org/lmodel/github-actions/action_path> , <https://w3id.org/lmodel/github-actions/action_uri> , <https://w3id.org/lmodel/github-actions/using> ;
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/Action"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaAction"^^xsd:anyURI ;
 	linkml:description "An action: a directory whose `action.yml` or `action.yaml` file names its inputs, its outputs and the runtime that executes it. A workflow step runs it with `uses`." ;
-	linkml:slot_usage _:c14n16 ;
+	linkml:slot_usage _:c14n18 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/GhaAction_inputs> , <https://w3id.org/lmodel/github-actions/GhaAction_outputs> , <https://w3id.org/lmodel/github-actions/ghaAction__action_path> , <https://w3id.org/lmodel/github-actions/ghaAction__action_uri> , <https://w3id.org/lmodel/github-actions/ghaAction__using> .
 <https://w3id.org/lmodel/github-actions/GhaActionInput> a linkml:ClassDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#inputs"^^xsd:anyURI ;
@@ -59,7 +60,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaActionOutput"^^xsd:anyURI ;
 	linkml:description "An output under an action's `outputs` key." ;
 	linkml:is_a <https://w3id.org/lmodel/github-actions/GhaOutput> ;
-	linkml:slot_usage _:c14n6 ;
+	linkml:slot_usage _:c14n7 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/GhaActionOutput_description> , <https://w3id.org/lmodel/github-actions/ghaOutput__output_id> , <https://w3id.org/lmodel/github-actions/output_expression> .
 <https://w3id.org/lmodel/github-actions/GhaActionOutput_description> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_core"^^xsd:anyURI ;
@@ -133,7 +134,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/Document"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaDocument"^^xsd:anyURI ;
 	linkml:description "A document that holds the workflows, actions, rulesets and required status checks of one or more repositories." ;
-	linkml:slot_usage _:c14n23 ;
+	linkml:slot_usage _:c14n27 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/ghaDocument__actions> , <https://w3id.org/lmodel/github-actions/ghaDocument__required_checks> , <https://w3id.org/lmodel/github-actions/ghaDocument__reusable_workflows> , <https://w3id.org/lmodel/github-actions/ghaDocument__rulesets> , <https://w3id.org/lmodel/github-actions/ghaDocument__workflows> ;
 	linkml:tree_root true .
 <https://w3id.org/lmodel/github-actions/GhaInput> a linkml:ClassDefinition ;
@@ -148,7 +149,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaInput"^^xsd:anyURI ;
 	linkml:description "An input that a reusable workflow or an action declares, under the key a caller writes in its `with` map." ;
 	linkml:mixins <https://w3id.org/lmodel/github-actions/GhaRequiredMixin> ;
-	linkml:slot_usage _:c14n9 ;
+	linkml:slot_usage _:c14n10 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/description> , <https://w3id.org/lmodel/github-actions/ghaInput__default> , <https://w3id.org/lmodel/github-actions/ghaInput__input_id> , <https://w3id.org/lmodel/github-actions/ghaRequiredMixin__required> .
 <https://w3id.org/lmodel/github-actions/GhaOutput> a linkml:ClassDefinition ;
 	skos:exactMatch "gha:Output"^^xsd:anyURI ;
@@ -159,7 +160,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/Output"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaOutput"^^xsd:anyURI ;
 	linkml:description "An output that a reusable workflow or an action declares for the job or step that calls it to read." ;
-	linkml:slot_usage _:c14n22 ;
+	linkml:slot_usage _:c14n25 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/description> , <https://w3id.org/lmodel/github-actions/ghaOutput__output_id> , <https://w3id.org/lmodel/github-actions/output_expression> .
 <https://w3id.org/lmodel/github-actions/GhaRepositoryRuleset> a linkml:ClassDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"^^xsd:anyURI , "https://docs.github.com/en/rest/repos/rules"^^xsd:anyURI ;
@@ -170,8 +171,8 @@
 	linkml:attributes <https://w3id.org/lmodel/github-actions/bypass_actors> , <https://w3id.org/lmodel/github-actions/enforcement> , <https://w3id.org/lmodel/github-actions/ref_name_exclude> , <https://w3id.org/lmodel/github-actions/ref_name_include> , <https://w3id.org/lmodel/github-actions/rule_types> , <https://w3id.org/lmodel/github-actions/ruleset_id> , <https://w3id.org/lmodel/github-actions/ruleset_source> , <https://w3id.org/lmodel/github-actions/ruleset_source_type> , <https://w3id.org/lmodel/github-actions/ruleset_target> , <https://w3id.org/lmodel/github-actions/ruleset_uri> ;
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/RepositoryRuleset"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaRepositoryRuleset"^^xsd:anyURI ;
-	linkml:description "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets." ;
-	linkml:slot_usage _:c14n11 ;
+	linkml:description "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves." ;
+	linkml:slot_usage _:c14n12 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__bypass_actors> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__enforcement> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ref_name_exclude> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ref_name_include> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__rule_types> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_id> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_source> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_source_type> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_target> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_uri> , <https://w3id.org/lmodel/github-actions/requires_check> .
 <https://w3id.org/lmodel/github-actions/GhaRequiredMixin> a linkml:ClassDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_core"^^xsd:anyURI ;
@@ -180,20 +181,20 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaRequiredMixin"^^xsd:anyURI ;
 	linkml:description "The field that says whether a caller must supply a value." ;
 	linkml:mixin true ;
-	linkml:slot_usage _:c14n5 ;
+	linkml:slot_usage _:c14n6 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/ghaRequiredMixin__required> .
 <https://w3id.org/lmodel/github-actions/GhaRequiredStatusCheck> a linkml:ClassDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks"^^xsd:anyURI , "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks"^^xsd:anyURI , "https://docs.github.com/en/rest/checks/runs"^^xsd:anyURI , "https://docs.github.com/en/rest/repos/rules"^^xsd:anyURI ;
 	skos:altLabel "required status check" ;
 	skos:exactMatch "gha:RequiredStatusCheck"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_rules"^^xsd:anyURI ;
-	skos:note "A job skipped by its own `if`, or because a job it needs failed or was skipped, reports success, so its required check passes without running. A path filter skips the whole run, and a calling job's `if` or `needs` skips the call, which GitHub records under the caller's name alone, so the required check stays pending and blocks the merge. skip_conditions records each of these." , "GitHub Actions reports each job as a check run named after the job: its name, or its id when it has none. A job of a called workflow is named after the calling job and the called job, joined by a slash with a space on each side, as the otterdog documentation states (https://otterdog.readthedocs.io/en/latest/reference/organization/repository/status-check/). A matrix job's check name adds its matrix values in parentheses." , "SLSA's Source track lets an organization carry such a control into a Source Verification Summary Attestation as an ORG_SOURCE_ property, whose meaning the organization defines; slsa-framework's source-tool emits one as GH_REQUIRED_CHECK_ followed by the check's name." , "in-toto's Test Result predicate is the shape of an attestation of what the check found, so it is a related term and not a close one." ;
+	skos:note "A job skipped by its own `if`, or because a job it needs failed or was skipped, reports success, so its required check passes without running. A path filter skips the whole run, and a calling job's `if` or `needs` skips the call, which GitHub records under the caller's name alone, so the required check stays pending and blocks the merge. skip_conditions records each of these. A branch filter also skips the run, for a pull request into a branch it leaves out; skip_conditions does not record it, because only a ruleset says which branches need the check." , "GitHub Actions reports each job as a check run named after the job: its name, or its id when it has none. A job of a called workflow is named after the calling job and the called job, joined by a slash with a space on each side, as the otterdog documentation states (https://otterdog.readthedocs.io/en/latest/reference/organization/repository/status-check/). A matrix job's check name adds its matrix values in parentheses." , "SLSA's Source track lets an organization carry such a control into a Source Verification Summary Attestation as an ORG_SOURCE_ property, whose meaning the organization defines; slsa-framework's source-tool emits one as GH_REQUIRED_CHECK_ followed by the check's name." , "in-toto's Test Result predicate is the shape of an attestation of what the check found, so it is a related term and not a close one." ;
 	skos:relatedMatch "in_toto:test-result/v0.1"^^xsd:anyURI ;
 	linkml:attributes <https://w3id.org/lmodel/github-actions/check_context> , <https://w3id.org/lmodel/github-actions/check_uri> , <https://w3id.org/lmodel/github-actions/do_not_enforce_on_create> , <https://w3id.org/lmodel/github-actions/integration_id> , <https://w3id.org/lmodel/github-actions/job_path> , <https://w3id.org/lmodel/github-actions/skip_conditions> , <https://w3id.org/lmodel/github-actions/strict_policy> ;
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/RequiredStatusCheck"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaRequiredStatusCheck"^^xsd:anyURI ;
 	linkml:description "A status check that a ruleset requires to pass before a change reaches a ref it targets, named by the context a check run must report." ;
-	linkml:slot_usage _:c14n25 ;
+	linkml:slot_usage _:c14n29 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/emitted_by> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__check_context> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__check_uri> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__do_not_enforce_on_create> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__integration_id> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__job_path> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__skip_conditions> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__strict_policy> , <https://w3id.org/lmodel/github-actions/required_by> .
 <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow> a linkml:ClassDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"^^xsd:anyURI , "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_call"^^xsd:anyURI ;
@@ -207,7 +208,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaReusableWorkflow"^^xsd:anyURI ;
 	linkml:description "A workflow that other workflows call as a job, because its `on` key names `workflow_call`; it declares the inputs, outputs and secrets its callers pass and read." ;
 	linkml:is_a <https://w3id.org/lmodel/github-actions/GhaWorkflow> ;
-	linkml:slot_usage _:c14n7 ;
+	linkml:slot_usage _:c14n8 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_inputs> , <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_outputs> , <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_triggers> , <https://w3id.org/lmodel/github-actions/ghaReusableWorkflow__secrets> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__permissions> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_path> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_repository> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_uri> , <https://w3id.org/lmodel/github-actions/jobs> .
 <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_inputs> a linkml:SlotDefinition ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_core"^^xsd:anyURI ;
@@ -253,7 +254,7 @@
 	linkml:description "The names of the events under the file's `on` key, such as `push`, `pull_request`, `schedule` or `workflow_call`." ;
 	linkml:domain <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow> ;
 	linkml:domain_of <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow> ;
-	linkml:has_member _:c14n19 ;
+	linkml:has_member _:c14n22 ;
 	linkml:is_a <https://w3id.org/lmodel/github-actions/GhaWorkflow_triggers> ;
 	linkml:is_usage_slot true ;
 	linkml:multivalued true ;
@@ -273,11 +274,11 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaRulesetSourceType"^^xsd:anyURI ;
 	linkml:description "What can own a ruleset, as the REST field `source_type` names it." ;
 	linkml:permissible_values <https://w3id.org/lmodel/github-actions/Enterprise> , <https://w3id.org/lmodel/github-actions/Organization> , <https://w3id.org/lmodel/github-actions/Repository> .
-<https://w3id.org/lmodel/github-actions/GhaRulesetTarget> rdfs:seeAlso "https://docs.github.com/en/rest/repos/rules"^^xsd:anyURI ;
+<https://w3id.org/lmodel/github-actions/GhaRulesetTarget> rdfs:seeAlso "https://docs.github.com/en/rest/orgs/rules"^^xsd:anyURI , "https://docs.github.com/en/rest/repos/rules"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_rules"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaRulesetTarget"^^xsd:anyURI ;
 	linkml:description "What a ruleset applies to, as the REST field `target` names it." ;
-	linkml:permissible_values <https://w3id.org/lmodel/github-actions/branch> , <https://w3id.org/lmodel/github-actions/push> , <https://w3id.org/lmodel/github-actions/tag> .
+	linkml:permissible_values <https://w3id.org/lmodel/github-actions/branch> , <https://w3id.org/lmodel/github-actions/push> , <https://w3id.org/lmodel/github-actions/repository> , <https://w3id.org/lmodel/github-actions/tag> .
 <https://w3id.org/lmodel/github-actions/GhaRunnerEnvironment> rdfs:seeAlso "https://actions.github.io/buildtypes/workflow/v1"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_workflow"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaRunnerEnvironment"^^xsd:anyURI ;
@@ -296,7 +297,7 @@
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/Workflow"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaWorkflow"^^xsd:anyURI ;
 	linkml:description "A workflow file in a repository's `.github/workflows` directory: the events that run it, the access its GITHUB_TOKEN gets, and its jobs." ;
-	linkml:slot_usage _:c14n12 ;
+	linkml:slot_usage _:c14n13 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/GhaWorkflow_triggers> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__permissions> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_path> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_repository> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_uri> , <https://w3id.org/lmodel/github-actions/jobs> .
 <https://w3id.org/lmodel/github-actions/GhaWorkflowInput> a linkml:ClassDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_callinputs"^^xsd:anyURI ;
@@ -307,7 +308,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaWorkflowInput"^^xsd:anyURI ;
 	linkml:description "An input under a reusable workflow's `on.workflow_call.inputs` key." ;
 	linkml:is_a <https://w3id.org/lmodel/github-actions/GhaInput> ;
-	linkml:slot_usage _:c14n17 ;
+	linkml:slot_usage _:c14n20 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/description> , <https://w3id.org/lmodel/github-actions/ghaInput__default> , <https://w3id.org/lmodel/github-actions/ghaInput__input_id> , <https://w3id.org/lmodel/github-actions/ghaRequiredMixin__required> , <https://w3id.org/lmodel/github-actions/ghaWorkflowInput__input_type> .
 <https://w3id.org/lmodel/github-actions/GhaWorkflowInputType> rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_callinputsinput_idtype"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_workflow"^^xsd:anyURI ;
@@ -321,12 +322,12 @@
 	skos:exactMatch "gha:WorkflowJob"^^xsd:anyURI ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_workflow"^^xsd:anyURI ;
 	skos:note "The mapping is this project's own: CycloneDX makes a workflow of tasks, as a GitHub workflow is made of jobs." ;
-	sh:rule _:c14n20 , _:c14n21 ;
+	sh:rule _:c14n23 , _:c14n24 ;
 	linkml:attributes <https://w3id.org/lmodel/github-actions/calls> , <https://w3id.org/lmodel/github-actions/job_id> , <https://w3id.org/lmodel/github-actions/job_name> , <https://w3id.org/lmodel/github-actions/job_permissions> , <https://w3id.org/lmodel/github-actions/runner_environment> , <https://w3id.org/lmodel/github-actions/runner_group> , <https://w3id.org/lmodel/github-actions/runs_on> ;
 	linkml:class_uri "https://w3id.org/lmodel/github-actions/WorkflowJob"^^xsd:anyURI ;
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaWorkflowJob"^^xsd:anyURI ;
 	linkml:description "A job under a workflow's `jobs` key: steps that run on a runner, or a call to a reusable workflow." ;
-	linkml:slot_usage _:c14n18 ;
+	linkml:slot_usage _:c14n21 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__calls> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__job_id> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__job_name> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__job_permissions> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__runner_environment> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__runner_group> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__runs_on> , <https://w3id.org/lmodel/github-actions/job_of> .
 <https://w3id.org/lmodel/github-actions/GhaWorkflowOutput> a linkml:ClassDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_calloutputs"^^xsd:anyURI ;
@@ -336,7 +337,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaWorkflowOutput"^^xsd:anyURI ;
 	linkml:description "An output under a reusable workflow's `on.workflow_call.outputs` key, set from an output of one of its jobs." ;
 	linkml:is_a <https://w3id.org/lmodel/github-actions/GhaOutput> ;
-	linkml:slot_usage _:c14n15 ;
+	linkml:slot_usage _:c14n17 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/GhaWorkflowOutput_output_expression> , <https://w3id.org/lmodel/github-actions/description> , <https://w3id.org/lmodel/github-actions/ghaOutput__output_id> .
 <https://w3id.org/lmodel/github-actions/GhaWorkflowOutput_output_expression> a linkml:SlotDefinition ;
 	skos:altLabel "value" ;
@@ -365,7 +366,7 @@
 	linkml:definition_uri "https://w3id.org/lmodel/github-actions/GhaWorkflowSecret"^^xsd:anyURI ;
 	linkml:description "A secret under a reusable workflow's `on.workflow_call.secrets` key, by name; its value is never recorded." ;
 	linkml:mixins <https://w3id.org/lmodel/github-actions/GhaRequiredMixin> ;
-	linkml:slot_usage _:c14n8 ;
+	linkml:slot_usage _:c14n9 ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/description> , <https://w3id.org/lmodel/github-actions/ghaRequiredMixin__required> , <https://w3id.org/lmodel/github-actions/ghaWorkflowSecret__secret_id> .
 <https://w3id.org/lmodel/github-actions/GhaWorkflow_triggers> a linkml:SlotDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows"^^xsd:anyURI ;
@@ -982,6 +983,7 @@
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on"^^xsd:anyURI ;
 	skos:altLabel "runs-on" ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_workflow"^^xsd:anyURI ;
+	skos:note "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs." ;
 	skos:prefLabel "runs_on" ;
 	linkml:description "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one." ;
 	linkml:domain_of <https://w3id.org/lmodel/github-actions/GhaWorkflowJob> ;
@@ -1062,7 +1064,7 @@
 <https://w3id.org/lmodel/github-actions/github-hosted> dcterms:title "GitHub-hosted" ;
 	linkml:description "A runner that GitHub hosts." .
 <https://w3id.org/lmodel/github-actions/github_actions> dcterms:license "Apache-2.0" ;
-	dcterms:source "https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json"^^xsd:anyURI ;
+	dcterms:source "https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json"^^xsd:anyURI ;
 	dcterms:title "GitHub Actions workflows, actions and repository rulesets" ;
 	pav:version "2026-10-28" ;
 	schema1:inLanguage "en" ;
@@ -1070,8 +1072,8 @@
 	a linkml:SchemaDefinition ;
 	rdfs:seeAlso "https://actions.github.io/buildtypes/workflow/v1"^^xsd:anyURI , "https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax"^^xsd:anyURI , "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"^^xsd:anyURI , "https://docs.github.com/en/rest/checks/runs"^^xsd:anyURI , "https://docs.github.com/en/rest/repos/rules"^^xsd:anyURI , "https://lmodel.github.io/github-actions"^^xsd:anyURI ;
 	skos:note "GitHub's documentation is versionless, so the version is the date its pages were read. With the SchemaStore commit in source and the REST API version in the annotations, it says which state of GitHub the model renders; scripts/check_upstream_release.py reads the same three pins and reports when one moves. The release tags are the schema's own versions." , "github_actions_core imports only the LinkML types, the workflow and action modules import the core, the rules module imports the workflow module, and this file adds only the document root, so an importer can take one module." ;
-	sh:declare _:c14n10 , _:c14n14 ;
-	linkml:annotations _:c14n0 , _:c14n1 , _:c14n13 ;
+	sh:declare _:c14n11 , _:c14n16 ;
+	linkml:annotations _:c14n0 , _:c14n1 , _:c14n14 ;
 	linkml:classes <https://w3id.org/lmodel/github-actions/GhaAction> , <https://w3id.org/lmodel/github-actions/GhaActionInput> , <https://w3id.org/lmodel/github-actions/GhaActionOutput> , <https://w3id.org/lmodel/github-actions/GhaBypassActor> , <https://w3id.org/lmodel/github-actions/GhaDocument> , <https://w3id.org/lmodel/github-actions/GhaInput> , <https://w3id.org/lmodel/github-actions/GhaOutput> , <https://w3id.org/lmodel/github-actions/GhaRepositoryRuleset> , <https://w3id.org/lmodel/github-actions/GhaRequiredMixin> , <https://w3id.org/lmodel/github-actions/GhaRequiredStatusCheck> , <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow> , <https://w3id.org/lmodel/github-actions/GhaWorkflow> , <https://w3id.org/lmodel/github-actions/GhaWorkflowInput> , <https://w3id.org/lmodel/github-actions/GhaWorkflowJob> , <https://w3id.org/lmodel/github-actions/GhaWorkflowOutput> , <https://w3id.org/lmodel/github-actions/GhaWorkflowSecret> ;
 	linkml:default_prefix "gha" ;
 	linkml:default_range <https://w3id.org/lmodel/github-actions/string> ;
@@ -1082,7 +1084,7 @@
 	linkml:metamodel_version "1.12.0" ;
 	linkml:slots <https://w3id.org/lmodel/github-actions/GhaActionInput_description> , <https://w3id.org/lmodel/github-actions/GhaActionOutput_description> , <https://w3id.org/lmodel/github-actions/GhaAction_inputs> , <https://w3id.org/lmodel/github-actions/GhaAction_outputs> , <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_inputs> , <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_outputs> , <https://w3id.org/lmodel/github-actions/GhaReusableWorkflow_triggers> , <https://w3id.org/lmodel/github-actions/GhaWorkflowOutput_output_expression> , <https://w3id.org/lmodel/github-actions/GhaWorkflow_triggers> , <https://w3id.org/lmodel/github-actions/description> , <https://w3id.org/lmodel/github-actions/emits_check> , <https://w3id.org/lmodel/github-actions/emitted_by> , <https://w3id.org/lmodel/github-actions/ghaActionInput__deprecation_message> , <https://w3id.org/lmodel/github-actions/ghaAction__action_path> , <https://w3id.org/lmodel/github-actions/ghaAction__action_uri> , <https://w3id.org/lmodel/github-actions/ghaAction__using> , <https://w3id.org/lmodel/github-actions/ghaBypassActor__actor_id> , <https://w3id.org/lmodel/github-actions/ghaBypassActor__actor_type> , <https://w3id.org/lmodel/github-actions/ghaBypassActor__bypass_mode> , <https://w3id.org/lmodel/github-actions/ghaDocument__actions> , <https://w3id.org/lmodel/github-actions/ghaDocument__required_checks> , <https://w3id.org/lmodel/github-actions/ghaDocument__reusable_workflows> , <https://w3id.org/lmodel/github-actions/ghaDocument__rulesets> , <https://w3id.org/lmodel/github-actions/ghaDocument__workflows> , <https://w3id.org/lmodel/github-actions/ghaInput__default> , <https://w3id.org/lmodel/github-actions/ghaInput__input_id> , <https://w3id.org/lmodel/github-actions/ghaOutput__output_id> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__bypass_actors> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__enforcement> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ref_name_exclude> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ref_name_include> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__rule_types> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_id> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_source> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_source_type> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_target> , <https://w3id.org/lmodel/github-actions/ghaRepositoryRuleset__ruleset_uri> , <https://w3id.org/lmodel/github-actions/ghaRequiredMixin__required> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__check_context> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__check_uri> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__do_not_enforce_on_create> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__integration_id> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__job_path> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__skip_conditions> , <https://w3id.org/lmodel/github-actions/ghaRequiredStatusCheck__strict_policy> , <https://w3id.org/lmodel/github-actions/ghaReusableWorkflow__secrets> , <https://w3id.org/lmodel/github-actions/ghaWorkflowInput__input_type> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__calls> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__job_id> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__job_name> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__job_permissions> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__runner_environment> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__runner_group> , <https://w3id.org/lmodel/github-actions/ghaWorkflowJob__runs_on> , <https://w3id.org/lmodel/github-actions/ghaWorkflowSecret__secret_id> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__permissions> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_path> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_repository> , <https://w3id.org/lmodel/github-actions/ghaWorkflow__workflow_uri> , <https://w3id.org/lmodel/github-actions/inputs> , <https://w3id.org/lmodel/github-actions/job_of> , <https://w3id.org/lmodel/github-actions/jobs> , <https://w3id.org/lmodel/github-actions/output_expression> , <https://w3id.org/lmodel/github-actions/outputs> , <https://w3id.org/lmodel/github-actions/required_by> , <https://w3id.org/lmodel/github-actions/requires_check> , <https://w3id.org/lmodel/github-actions/triggers> ;
 	linkml:source_file "github_actions.yaml" ;
-	linkml:source_file_date "2026-11-01T18:10:23"^^xsd:dateTime ;
+	linkml:source_file_date "2026-12-15T08:36:25"^^xsd:dateTime ;
 	linkml:source_file_size 3314 ;
 	linkml:types <https://w3id.org/lmodel/github-actions/boolean> , <https://w3id.org/lmodel/github-actions/curie> , <https://w3id.org/lmodel/github-actions/date> , <https://w3id.org/lmodel/github-actions/date_or_datetime> , <https://w3id.org/lmodel/github-actions/datetime> , <https://w3id.org/lmodel/github-actions/decimal> , <https://w3id.org/lmodel/github-actions/double> , <https://w3id.org/lmodel/github-actions/float> , <https://w3id.org/lmodel/github-actions/gha_identifier> , <https://w3id.org/lmodel/github-actions/gha_permission> , <https://w3id.org/lmodel/github-actions/integer> , <https://w3id.org/lmodel/github-actions/jsonpath> , <https://w3id.org/lmodel/github-actions/jsonpointer> , <https://w3id.org/lmodel/github-actions/ncname> , <https://w3id.org/lmodel/github-actions/nodeidentifier> , <https://w3id.org/lmodel/github-actions/objectidentifier> , <https://w3id.org/lmodel/github-actions/sparqlpath> , <https://w3id.org/lmodel/github-actions/string> , <https://w3id.org/lmodel/github-actions/time> , <https://w3id.org/lmodel/github-actions/uri> , <https://w3id.org/lmodel/github-actions/uriorcurie> .
 <https://w3id.org/lmodel/github-actions/input_id> a linkml:SlotDefinition ;
@@ -1231,7 +1233,8 @@
 	linkml:domain_of <https://w3id.org/lmodel/github-actions/GhaOutput> ;
 	linkml:owner <https://w3id.org/lmodel/github-actions/GhaOutput> ;
 	linkml:range <https://w3id.org/lmodel/github-actions/string> ;
-	linkml:slot_uri "https://w3id.org/lmodel/github-actions/output_expression"^^xsd:anyURI .
+	linkml:slot_uri "https://w3id.org/lmodel/github-actions/output_expression"^^xsd:anyURI ;
+	linkml:value_presence "PRESENT" .
 <https://w3id.org/lmodel/github-actions/output_id> a linkml:SlotDefinition ;
 	linkml:description "The key a caller reads the output by." ;
 	linkml:range <https://w3id.org/lmodel/github-actions/gha_identifier> ;
@@ -1246,6 +1249,7 @@
 	linkml:multivalued true ;
 	linkml:owner <https://w3id.org/lmodel/github-actions/GhaAction> ;
 	linkml:range <https://w3id.org/lmodel/github-actions/GhaOutput> ;
+	linkml:range_expression _:c14n19 ;
 	linkml:slot_uri "https://w3id.org/lmodel/github-actions/outputs"^^xsd:anyURI .
 <https://w3id.org/lmodel/github-actions/permissions> a linkml:SlotDefinition ;
 	linkml:description "The access the file's top-level `permissions` key gives every job's GITHUB_TOKEN. Absent when the file sets none, so the repository's or organization's default applies; a scope the map leaves out gets no access." ;
@@ -1260,6 +1264,7 @@
 	skos:altLabel "include" ;
 	linkml:description "The refs the ruleset applies to, from `conditions.ref_name.include`: names or patterns such as `refs/heads/main`, or `~DEFAULT_BRANCH` or `~ALL`. A ref must match one of them." ;
 	linkml:multivalued true .
+<https://w3id.org/lmodel/github-actions/repository> linkml:description "Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility." .
 <https://w3id.org/lmodel/github-actions/required> a linkml:SlotDefinition ;
 	skos:note "An attribute rather than a slot: it carries LOKF's IRI for required, and lokf adapt keeps an attribute's name, where it would rename a slot that shares one with lokf.yaml." ;
 	linkml:description "Whether a caller must supply a value." ;
@@ -1346,6 +1351,7 @@
 <https://w3id.org/lmodel/github-actions/runs_on> a linkml:SlotDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on"^^xsd:anyURI ;
 	skos:altLabel "runs-on" ;
+	skos:note "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs." ;
 	linkml:description "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one." ;
 	linkml:multivalued true ;
 	linkml:value_presence "ABSENT" .
@@ -1438,6 +1444,7 @@
 	linkml:uri "http://www.w3.org/2001/XMLSchema#anyURI"^^xsd:anyURI .
 <https://w3id.org/lmodel/github-actions/using> a linkml:SlotDefinition ;
 	linkml:description "The runtime that executes the action, its `runs.using` value." ;
+	linkml:equals_string "composite" ;
 	linkml:range <https://w3id.org/lmodel/github-actions/GhaActionRuntime> ;
 	linkml:required true .
 <https://w3id.org/lmodel/github-actions/workflow_path> a linkml:SlotDefinition ;
@@ -1466,28 +1473,39 @@ _:c14n0 skos:example "2026-10-28" ;
 	linkml:tag "docs_read"^^xsd:anyURI .
 _:c14n1 skos:example "2026-03-10" ;
 	linkml:tag "rest_api_version"^^xsd:anyURI .
-_:c14n10 sh:namespace "https://w3id.org/lmodel/github-actions/"^^xsd:anyURI ;
+_:c14n11 sh:namespace "https://w3id.org/lmodel/github-actions/"^^xsd:anyURI ;
 	sh:prefix "gha" .
-_:c14n13 skos:example "f7c2f3bcb512651bd980ed6896639ea8ded9ddf0" ;
+_:c14n14 skos:example "d3a5e81083376e1595bb4e5f2bc040cc18ba9bac" ;
 	linkml:tag "schemastore_commit"^^xsd:anyURI .
-_:c14n14 sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
+_:c14n15 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/using> .
+_:c14n16 sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
 	sh:prefix "linkml" .
-_:c14n19 a linkml:AnonymousSlotExpression ;
+_:c14n19 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/output_expression> .
+_:c14n22 a linkml:AnonymousSlotExpression ;
 	linkml:equals_string "workflow_call" .
-_:c14n20 a linkml:ClassRule ;
-	sh:condition _:c14n26 ;
+_:c14n23 a linkml:ClassRule ;
+	sh:condition _:c14n30 ;
 	linkml:description "A job that calls a reusable workflow names no runner group." ;
 	linkml:postconditions _:c14n3 .
-_:c14n21 a linkml:ClassRule ;
-	sh:condition _:c14n27 ;
+_:c14n24 a linkml:ClassRule ;
+	sh:condition _:c14n31 ;
 	linkml:description "A job that calls a reusable workflow names no runner labels: a calling job takes no `runs-on` key, and the called workflow's jobs choose their own runners." ;
-	linkml:postconditions _:c14n24 .
-_:c14n24 a linkml:AnonymousClassExpression ;
+	linkml:postconditions _:c14n28 .
+_:c14n26 a linkml:ClassRule ;
+	sh:condition _:c14n15 ;
+	linkml:description "Each output of a composite action takes its value from an expression, the metadata file's `value` key." ;
+	linkml:open_world true ;
+	linkml:postconditions _:c14n5 .
+_:c14n28 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/runs_on> .
-_:c14n26 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/calls> .
-_:c14n27 a linkml:AnonymousClassExpression ;
-	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/calls> .
 _:c14n3 a linkml:AnonymousClassExpression ;
 	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/runner_group> .
+_:c14n30 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/calls> .
+_:c14n31 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/calls> .
+_:c14n5 a linkml:AnonymousClassExpression ;
+	linkml:slot_conditions <https://w3id.org/lmodel/github-actions/outputs> .
 

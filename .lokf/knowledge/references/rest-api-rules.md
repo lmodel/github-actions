@@ -17,11 +17,11 @@ sources:
     title: PINNED_API_VERSION and the version check
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T21:21:37Z"
+  at: "2026-12-15T09:01:42Z"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # GitHub REST API rules and check runs
@@ -36,7 +36,7 @@ The module names each field after the REST field it renders:
 - a bypass actor's `actor_type` and `bypass_mode` keep their names;
 - a required check's `required_status_checks[].context` becomes `check_context`, and `integration_id`, `strict_required_status_checks_policy` and `do_not_enforce_on_create` become `integration_id`, `strict_policy` and `do_not_enforce_on_create`.
 
-`GhaRepositoryRuleset` also cites GitHub's pages about rulesets and the rules available to them, and `GhaRequiredStatusCheck` its pages about status checks and about troubleshooting required status checks.
+`GhaRepositoryRuleset` also cites GitHub's pages about rulesets and the rules available to them, and `GhaRequiredStatusCheck` its pages about status checks and about troubleshooting required status checks. The `GhaRulesetTarget` enum also cites the REST API's [organization rules](https://docs.github.com/en/rest/orgs/rules) page, and its `repository` value is for an organization's repository policy.[^github_actions_rules.yaml]
 
 `scripts/check_upstream_release.py` pins the version as `PINNED_API_VERSION` and asks GitHub's API for the list of supported versions on each run. It reports a newer version than the pin, and asks for its breaking changes to be read for changes to rulesets, rules or check runs.[^check_upstream_release.py]
 

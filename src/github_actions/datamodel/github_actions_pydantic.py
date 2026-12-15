@@ -70,7 +70,7 @@ linkml_meta = LinkMLMeta({'annotations': {'docs_read': {'tag': 'docs_read', 'val
                      'rest_api_version': {'tag': 'rest_api_version',
                                           'value': '2026-03-10'},
                      'schemastore_commit': {'tag': 'schemastore_commit',
-                                            'value': 'f7c2f3bcb512651bd980ed6896639ea8ded9ddf0'}},
+                                            'value': 'd3a5e81083376e1595bb4e5f2bc040cc18ba9bac'}},
      'comments': ["GitHub's documentation is versionless, so the version is the "
                   'date its pages were read. With the SchemaStore commit in source '
                   'and the REST API version in the annotations, it says which '
@@ -115,7 +115,7 @@ linkml_meta = LinkMLMeta({'annotations': {'docs_read': {'tag': 'docs_read', 'val
                   'https://docs.github.com/en/rest/repos/rules',
                   'https://docs.github.com/en/rest/checks/runs',
                   'https://actions.github.io/buildtypes/workflow/v1'],
-     'source': 'https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json',
+     'source': 'https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json',
      'source_file': 'src/github_actions/schema/github_actions.yaml',
      'title': 'GitHub Actions workflows, actions and repository rulesets'} )
 
@@ -206,6 +206,10 @@ class GhaRulesetTarget(str, Enum):
     push = "push"
     """
     Pushes, by the files they change.
+    """
+    repository = "repository"
+    """
+    Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility.
     """
 
 
@@ -517,6 +521,8 @@ class GhaWorkflowJob(ConfiguredBaseModel):
          'domain_of': ['GhaWorkflowJob'],
          'see_also': ['https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_iduses']} })
     runs_on: Optional[list[str]] = Field(default=None, description="""The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one.""", json_schema_extra = { "linkml_meta": {'aliases': ['runs-on'],
+         'comments': ['An expression in `runs-on` is kept as written, since GitHub '
+                      'evaluates it only when the job runs.'],
          'domain_of': ['GhaWorkflowJob'],
          'see_also': ['https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on']} })
     runner_group: Optional[str] = Field(default=None, description="""The runner group the job's `runs-on.group` names.""", json_schema_extra = { "linkml_meta": {'aliases': ['group'],
@@ -630,6 +636,15 @@ class GhaAction(ConfiguredBaseModel):
                       'title and description in a knowledge bundle, so the class adds '
                       'neither.'],
          'from_schema': 'https://w3id.org/lmodel/github-actions/github_actions_action',
+         'rules': [{'description': 'Each output of a composite action takes its value '
+                                   "from an expression, the metadata file's `value` "
+                                   'key.',
+                    'open_world': True,
+                    'postconditions': {'slot_conditions': {'outputs': {'name': 'outputs',
+                                                                       'range_expression': {'slot_conditions': {'output_expression': {'name': 'output_expression',
+                                                                                                                                      'value_presence': 'PRESENT'}}}}}},
+                    'preconditions': {'slot_conditions': {'using': {'equals_string': 'composite',
+                                                                    'name': 'using'}}}}],
          'see_also': ['https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax'],
          'slot_usage': {'inputs': {'description': 'The inputs under the metadata '
                                                   "file's `inputs` key.",
@@ -714,7 +729,7 @@ class GhaActionOutput(GhaOutput):
 
 class GhaRepositoryRuleset(ConfiguredBaseModel):
     """
-    A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.
+    A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'aliases': ['ruleset'],
          'class_uri': 'gha:RepositoryRuleset',
@@ -826,7 +841,10 @@ class GhaRequiredStatusCheck(ConfiguredBaseModel):
                       "calling job's `if` or `needs` skips the call, which GitHub "
                       "records under the caller's name alone, so the required check "
                       'stays pending and blocks the merge. skip_conditions records '
-                      'each of these.',
+                      'each of these. A branch filter also skips the run, for a pull '
+                      'request into a branch it leaves out; skip_conditions does not '
+                      'record it, because only a ruleset says which branches need the '
+                      'check.',
                       "SLSA's Source track lets an organization carry such a control "
                       'into a Source Verification Summary Attestation as an '
                       'ORG_SOURCE_ property, whose meaning the organization defines; '

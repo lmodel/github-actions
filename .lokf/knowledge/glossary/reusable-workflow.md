@@ -12,6 +12,10 @@ sources:
   - id: github_actions_workflow.yaml
     resource: src/github_actions/schema/github_actions_workflow.yaml
     title: GhaReusableWorkflow, GhaWorkflowJob, GhaWorkflowInput, GhaWorkflowOutput, GhaWorkflowSecret and GhaWorkflowInputType
+  - id: github_actions_workflow-builder
+    resource: src/github_actions/schema/github_actions_workflow.yaml
+    title: the comment on GhaReusableWorkflow
+    excerpt: "So lmodel/slsa's SlsaBuildPlatform, the builder that provenance names, is a related term: this project's mapping, and not a close one, because a reusable workflow that generates no provenance is no builder."
   - id: github_actions_core.yaml
     resource: src/github_actions/schema/github_actions_core.yaml
     title: GhaInput, GhaOutput and gha_identifier
@@ -19,8 +23,7 @@ sources:
     title: the on key of each workflow
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T19:53:06Z"
-  revision: 4e47f1efc96b84011e7016edd847a71bfc692a33
+  at: "2026-12-15T13:06:12Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -43,11 +46,12 @@ The keys of jobs, inputs, outputs and secrets follow the `gha_identifier` patter
 
 A calling job names the file in its `uses` key, recorded as `calls`: `./.github/workflows/<file>` in the same repository, or `<owner>/<repo>/.github/workflows/<file>@<ref>`. Such a job names no runner labels and no runner group, because the called workflow's jobs choose their own runners. A called workflow can lower its token's access, never raise it.
 
-When a reusable workflow generates provenance, it is the build's builder: see [GitHub Actions build type](../references/github-build-type.md).
+When a reusable workflow generates provenance, it is the build's builder: see [GitHub Actions build type](../references/github-build-type.md). The schema lists lmodel/slsa's `SlsaBuildPlatform`, the builder that provenance names, among the class's related mappings. The mapping is the project's own, and it is related rather than close, because a reusable workflow that generates no provenance is no builder.[^github_actions_workflow-builder]
 
 ## In this repository
 
-None of the nine workflows under `.github/workflows/` names `workflow_call`, so the repository holds no reusable workflow.
+None of the workflows under `.github/workflows/` names `workflow_call`, so the repository holds no reusable workflow.
 
 [^github_actions_workflow.yaml]: src/github_actions/schema/github_actions_workflow.yaml, GhaReusableWorkflow, GhaWorkflowJob and the input, output and secret classes
 [^github_actions_core.yaml]: src/github_actions/schema/github_actions_core.yaml, GhaInput, GhaOutput and gha_identifier
+[^github_actions_workflow-builder]: src/github_actions/schema/github_actions_workflow.yaml, the comment on GhaReusableWorkflow

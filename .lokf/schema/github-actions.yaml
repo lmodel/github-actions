@@ -16,7 +16,7 @@ keywords:
 - repository ruleset
 - required status check
 - continuous integration
-source: https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json
+source: https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json
 license: Apache-2.0
 see_also:
 - https://lmodel.github.io/github-actions
@@ -26,7 +26,7 @@ see_also:
 - https://docs.github.com/en/rest/checks/runs
 - https://actions.github.io/buildtypes/workflow/v1
 annotations:
-  schemastore_commit: f7c2f3bcb512651bd980ed6896639ea8ded9ddf0
+  schemastore_commit: d3a5e81083376e1595bb4e5f2bc040cc18ba9bac
   rest_api_version: '2026-03-10'
   docs_read: '2026-10-28'
 comments:
@@ -266,6 +266,8 @@ classes:
         multivalued: true
         see_also:
         - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on
+        comments:
+        - An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs.
       runner_group:
         aliases:
         - group
@@ -361,6 +363,21 @@ classes:
       outputs:
         description: The outputs under the metadata file's `outputs` key.
         range: GhaActionOutput
+    rules:
+    - description: Each output of a composite action takes its value from an expression, the metadata
+        file's `value` key.
+      open_world: true
+      preconditions:
+        slot_conditions:
+          using:
+            equals_string: composite
+      postconditions:
+        slot_conditions:
+          outputs:
+            range_expression:
+              slot_conditions:
+                output_expression:
+                  value_presence: PRESENT
     attributes:
       action_path:
         description: The metadata file's path from the repository root.
@@ -408,7 +425,8 @@ classes:
     aliases:
     - ruleset
     description: 'A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository,
-      or of every repository in an organization or enterprise that it targets.'
+      or of every repository in an organization or enterprise that it targets. A repository policy targets
+      the repositories themselves.'
     see_also:
     - https://docs.github.com/en/rest/repos/rules
     - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
@@ -522,7 +540,9 @@ classes:
     - A job skipped by its own `if`, or because a job it needs failed or was skipped, reports success,
       so its required check passes without running. A path filter skips the whole run, and a calling job's
       `if` or `needs` skips the call, which GitHub records under the caller's name alone, so the required
-      check stays pending and blocks the merge. skip_conditions records each of these.
+      check stays pending and blocks the merge. skip_conditions records each of these. A branch filter
+      also skips the run, for a pull request into a branch it leaves out; skip_conditions does not record
+      it, because only a ruleset says which branches need the check.
     - SLSA's Source track lets an organization carry such a control into a Source Verification Summary
       Attestation as an ORG_SOURCE_ property, whose meaning the organization defines; slsa-framework's
       source-tool emits one as GH_REQUIRED_CHECK_ followed by the check's name.
@@ -781,6 +801,7 @@ enums:
     description: What a ruleset applies to, as the REST field `target` names it.
     see_also:
     - https://docs.github.com/en/rest/repos/rules
+    - https://docs.github.com/en/rest/orgs/rules
     permissible_values:
       branch:
         description: Branches; GitHub's default.
@@ -788,6 +809,9 @@ enums:
         description: Tags.
       push:
         description: Pushes, by the files they change.
+      repository:
+        description: 'Repositories, for an organization''s repository policy: who may create, delete or
+          transfer them, their names and their visibility.'
   GhaRulesetEnforcement:
     description: Whether GitHub enforces a ruleset, as the REST field `enforcement` names it.
     see_also:

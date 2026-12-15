@@ -17,6 +17,10 @@ sources:
   - id: test_schema_rules.py
     resource: tests/test_schema_rules.py
     title: test_header_pins_match_the_watch
+  - id: test_schema_rules-entry-classes
+    resource: tests/test_schema_rules.py
+    title: test_entry_classes_hold_schemastores_keys
+    excerpt: An input, output or secret class has a field for every key SchemaStore gives the entry, by name or alias, and requires the keys SchemaStore requires. GhaActionOutput serves every kind of action, so GhaAction's rule requires `value` of a composite action's outputs, as SchemaStore does.
   - id: contributing.md
     resource: CONTRIBUTING.md
     title: the rule on the SchemaStore copy
@@ -26,12 +30,11 @@ sources:
     title: the SchemaStore section
 generated:
   by: process:ktl-librarian
-  at: "2026-10-28T19:53:06Z"
-  revision: b7ea64b8925de0c87fca46c5be56f440e45a7c82
+  at: "2026-12-15T13:06:12Z"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # Move the upstream pins
@@ -58,7 +61,7 @@ The script exits 1 on any of them, and the workflow then opens its issue or comm
 2. Replace both schema files from one SchemaStore commit, with SchemaStore's LICENSE and NOTICE; never edit them in place.[^contributing.md]
 3. Move `PINNED_COMMIT` in the script, and the commit in the schema header's `source` and annotations. Empty `KNOWN_DIFFERENCES`.
 4. Update NOTICE.
-5. Review the schema against the change, and run `just test`, whose tests compare the schema's patterns and enums with the new copy.
+5. Review the schema against the change, and run `just test`. The tests compare the schema's patterns and enums with the new copy. They also check that each input, output and secret class has a field, by name or alias, for every key SchemaStore gives the entry, and requires the keys SchemaStore requires. They check that `GhaAction`'s rule requires `value` of a composite action's outputs, as SchemaStore does.[^test_schema_rules-entry-classes]
 
 ## When GitHub has a newer REST API version
 
@@ -69,4 +72,5 @@ GitHub's documentation pages are versionless, so no script can watch them, and t
 
 [^check_upstream_release.py]: scripts/check_upstream_release.py, the docstring and the instructions check() writes into the report
 [^test_schema_rules.py]: tests/test_schema_rules.py, test_header_pins_match_the_watch
+[^test_schema_rules-entry-classes]: tests/test_schema_rules.py, test_entry_classes_hold_schemastores_keys
 [^contributing.md]: CONTRIBUTING.md, the rule on src/github_actions/schema/schemastore/

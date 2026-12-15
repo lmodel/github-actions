@@ -73,7 +73,7 @@
 --     * Slot: output_expression Description: The expression that sets the output, the file's `value` key, such as one that reads an output of a job or a step.
 --     * Slot: output_id Description: The key a caller reads the output by.
 --     * Slot: GhaAction_action_uri Description: Autocreated FK slot
--- # Class: GhaRepositoryRuleset Description: A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.
+-- # Class: GhaRepositoryRuleset Description: A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.
 --     * Slot: ruleset_uri Description: The ruleset's page, the REST response's `_links.html.href`, such as `https://github.com/<owner>/<repo>/rules/<id>`.
 --     * Slot: ruleset_id Description: The ruleset's numeric `id` in the REST API.
 --     * Slot: ruleset_source_type Description: What owns the ruleset, the REST field `source_type`: a repository, an organization or an enterprise.
@@ -202,7 +202,7 @@ CREATE TABLE "GhaRepositoryRuleset" (
 	ruleset_id INTEGER,
 	ruleset_source_type VARCHAR(12),
 	ruleset_source TEXT,
-	ruleset_target VARCHAR(6) NOT NULL,
+	ruleset_target VARCHAR(10) NOT NULL,
 	enforcement VARCHAR(8) NOT NULL,
 	"GhaDocument_id" INTEGER,
 	PRIMARY KEY (ruleset_uri),

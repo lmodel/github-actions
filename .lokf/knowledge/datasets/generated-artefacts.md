@@ -3,7 +3,7 @@ type: Dataset
 id: https://w3id.org/lmodel/github-actions/knowledge/datasets/generated-artefacts
 genre: reference
 title: Generated artefacts
-description: "Files generated from the github-actions schema and never edited by hand: project/ (Excel, GraphQL, Java, JSON-LD, JSON Schema, OWL, a prefix map, protobuf, SHACL, ShEx, SQL and TypeScript), the dataclass and Pydantic models in src/github_actions/datamodel/, the two schema files in docs/schema/, the gen-doc pages in docs/elements/ and the domain schema copy .lokf/schema/github-actions.yaml."
+description: "Files generated from the github-actions schema and never edited by hand: project/ (Excel, GraphQL, Java, JSON-LD, JSON Schema, a merged LinkML YAML, OWL, a prefix map, protobuf, RDF Turtle, SHACL, ShEx, SQL and TypeScript), the dataclass and Pydantic models in src/github_actions/datamodel/, the two schema files in docs/schema/, the gen-doc pages in docs/elements/ and the domain schema copy .lokf/schema/github-actions.yaml."
 resource: project
 derivedFrom:
   - https://w3id.org/lmodel/github-actions/knowledge/datasets/github-actions-linkml-schema
@@ -20,6 +20,10 @@ sources:
   - id: project.justfile
     resource: project.justfile
     title: the gen-merged recipe
+  - id: project.justfile-extended
+    resource: project.justfile
+    title: the gen-merged-schema and gen-rdf recipes
+    excerpt: "Artefacts gen-project does not write ============ # Write one LinkML YAML with every import merged, as the copier template's recipe does ... Write the schema as RDF Turtle; gen-project's rdf generator is switched off in LinkML"
   - resource: src/github_actions/datamodel
     title: the generated Python models
   - resource: docs/schema
@@ -32,11 +36,11 @@ sources:
     title: the docs/elements rule
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:20:55Z"
+  at: "2026-12-15T13:06:06Z"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # Generated artefacts
@@ -45,7 +49,9 @@ These files are generated from the schema in `src/github_actions/schema/` and ne
 
 ## project/
 
-`just gen-project` runs LinkML's `gen-project` with `.linkml/generators.yaml`, which skips the markdown generator and merges imports for the others.[^generators.yaml] The recipe then moves the Python output into `src/github_actions/datamodel/` and writes the Pydantic model with `gen-pydantic`. It runs `gen-java`, `gen-typescript` and `gen-owl` on their own, because some generators ignore the configuration file or cannot create directories.[^justfile] `project/` holds one folder for each of `excel`, `graphql`, `java` (one file per class), `jsonld` (the context and the schema), `jsonschema`, `owl`, `prefixmap`, `protobuf`, `shacl`, `shex`, `sqlschema` and `typescript`.
+`just gen-project` runs LinkML's `gen-project` with `.linkml/generators.yaml`, which skips the markdown generator and merges imports for the others.[^generators.yaml] The recipe then moves the Python output into `src/github_actions/datamodel/` and writes the Pydantic model with `gen-pydantic`. It runs `gen-java`, `gen-typescript` and `gen-owl` on their own, because some generators ignore the configuration file or cannot create directories.[^justfile] `project/` holds one folder for each of `excel`, `graphql`, `java` (one file per class), `jsonld` (the context and the schema), `jsonschema`, `owl`, `prefixmap`, `protobuf`, `shacl`, `shex`, `sqlschema` and `typescript`. It also holds `linkml` and `rdf`, which two recipes of `project.justfile` write.
+
+`project.justfile` holds the two recipes in a section for artefacts that `gen-project` does not write.[^project.justfile-extended] `just gen-merged-schema` writes `project/linkml/github_actions.merged.linkml.yaml`, one LinkML YAML with every import merged, as the copier template's recipe does. `just gen-rdf` writes `project/rdf/github_actions.ttl`, the schema as RDF Turtle. Its comment says that gen-project's rdf generator is switched off in LinkML.
 
 ## The Python models
 
@@ -63,3 +69,4 @@ These files are generated from the schema in `src/github_actions/schema/` and ne
 [^generators.yaml]: .linkml/generators.yaml, excludes and generator_args
 [^justfile]: justfile, the gen-project recipe
 [^project.justfile]: project.justfile, the comment above gen-merged
+[^project.justfile-extended]: project.justfile, the recipes under Artefacts gen-project does not write

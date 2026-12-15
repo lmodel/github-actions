@@ -3,7 +3,7 @@
   "annotations": {
     "schemastore_commit": {
       "tag": "schemastore_commit",
-      "value": "f7c2f3bcb512651bd980ed6896639ea8ded9ddf0"
+      "value": "d3a5e81083376e1595bb4e5f2bc040cc18ba9bac"
     },
     "rest_api_version": {
       "tag": "rest_api_version",
@@ -20,7 +20,7 @@
     "GitHub's documentation is versionless, so the version is the date its pages were read. With the SchemaStore commit in source and the REST API version in the annotations, it says which state of GitHub the model renders; scripts/check_upstream_release.py reads the same three pins and reports when one moves. The release tags are the schema's own versions.",
     "github_actions_core imports only the LinkML types, the workflow and action modules import the core, the rules module imports the workflow module, and this file adds only the document root, so an importer can take one module."
   ],
-  "source": "https://github.com/SchemaStore/schemastore/tree/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0/src/schemas/json",
+  "source": "https://github.com/SchemaStore/schemastore/tree/d3a5e81083376e1595bb4e5f2bc040cc18ba9bac/src/schemas/json",
   "in_language": "en",
   "see_also": [
     "https://lmodel.github.io/github-actions",
@@ -469,7 +469,8 @@
       "description": "What a ruleset applies to, as the REST field `target` names it.",
       "from_schema": "https://w3id.org/lmodel/github-actions",
       "see_also": [
-        "https://docs.github.com/en/rest/repos/rules"
+        "https://docs.github.com/en/rest/repos/rules",
+        "https://docs.github.com/en/rest/orgs/rules"
       ],
       "permissible_values": {
         "branch": {
@@ -483,6 +484,10 @@
         "push": {
           "text": "push",
           "description": "Pushes, by the files they change."
+        },
+        "repository": {
+          "text": "repository",
+          "description": "Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility."
         }
       }
     },
@@ -1324,6 +1329,9 @@
         "runs_on": {
           "name": "runs_on",
           "description": "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one.",
+          "comments": [
+            "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs."
+          ],
           "from_schema": "https://w3id.org/lmodel/github-actions/github_actions_workflow",
           "see_also": [
             "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on"
@@ -1749,7 +1757,36 @@
           "inlined_as_list": true
         }
       },
-      "class_uri": "gha:Action"
+      "class_uri": "gha:Action",
+      "rules": [
+        {
+          "preconditions": {
+            "slot_conditions": {
+              "using": {
+                "name": "using",
+                "equals_string": "composite"
+              }
+            }
+          },
+          "postconditions": {
+            "slot_conditions": {
+              "outputs": {
+                "name": "outputs",
+                "range_expression": {
+                  "slot_conditions": {
+                    "output_expression": {
+                      "name": "output_expression",
+                      "value_presence": "PRESENT"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "open_world": true,
+          "description": "Each output of a composite action takes its value from an expression, the metadata file's `value` key."
+        }
+      ]
     },
     "GhaActionInput": {
       "name": "GhaActionInput",
@@ -1912,7 +1949,7 @@
     },
     "GhaRepositoryRuleset": {
       "name": "GhaRepositoryRuleset",
-      "description": "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.",
+      "description": "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.",
       "comments": [
         "SLSA's Source track calls such rules technical controls on protected named references, and asks that their meaning be documented and their enforcement recorded in attestations; the slsa schema models that evidence.",
         "Of the rules' parameters, only those of required_status_checks are modelled, as GhaRequiredStatusCheck; rule_types says which other rules the ruleset holds."
@@ -2142,7 +2179,7 @@
       "description": "A status check that a ruleset requires to pass before a change reaches a ref it targets, named by the context a check run must report.",
       "comments": [
         "GitHub Actions reports each job as a check run named after the job: its name, or its id when it has none. A job of a called workflow is named after the calling job and the called job, joined by a slash with a space on each side, as the otterdog documentation states (https://otterdog.readthedocs.io/en/latest/reference/organization/repository/status-check/). A matrix job's check name adds its matrix values in parentheses.",
-        "A job skipped by its own `if`, or because a job it needs failed or was skipped, reports success, so its required check passes without running. A path filter skips the whole run, and a calling job's `if` or `needs` skips the call, which GitHub records under the caller's name alone, so the required check stays pending and blocks the merge. skip_conditions records each of these.",
+        "A job skipped by its own `if`, or because a job it needs failed or was skipped, reports success, so its required check passes without running. A path filter skips the whole run, and a calling job's `if` or `needs` skips the call, which GitHub records under the caller's name alone, so the required check stays pending and blocks the merge. skip_conditions records each of these. A branch filter also skips the run, for a pull request into a branch it leaves out; skip_conditions does not record it, because only a ruleset says which branches need the check.",
         "SLSA's Source track lets an organization carry such a control into a Source Verification Summary Attestation as an ORG_SOURCE_ property, whose meaning the organization defines; slsa-framework's source-tool emits one as GH_REQUIRED_CHECK_ followed by the check's name.",
         "in-toto's Test Result predicate is the shape of an attestation of what the check found, so it is a related term and not a close one."
       ],

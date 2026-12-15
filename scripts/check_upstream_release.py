@@ -48,9 +48,9 @@ REPO = "SchemaStore/schemastore"
 
 # The commit the copy was taken from, and each copied file's path at it.
 # Move the commit when the copy is replaced, together with the schema
-# header's annotations (tests/test_schema_rules.py checks that they agree),
-# and empty KNOWN_DIFFERENCES.
-PINNED_COMMIT = "f7c2f3bcb512651bd980ed6896639ea8ded9ddf0"
+# header's source and annotations (tests/test_schema_rules.py checks that
+# they agree), and empty KNOWN_DIFFERENCES.
+PINNED_COMMIT = "d3a5e81083376e1595bb4e5f2bc040cc18ba9bac"
 FILES = {
     "github-workflow.json": "src/schemas/json/github-workflow.json",
     "github-action.json": "src/schemas/json/github-action.json",
@@ -102,6 +102,12 @@ def _upstream_sha(path: str, ref: str) -> str | None:
         raise
 
 
+def _joined(names: list[str]) -> str:
+    """File names in code spans, joined by commas and a last "and"."""
+    spans = [f"`{name}`" for name in names]
+    return ", ".join(spans[:-1]) + " and " + spans[-1] if len(spans) > 1 else spans[0]
+
+
 def check() -> tuple[list[str], bool]:
     """Return the report lines and whether anything needs attention."""
     report = [
@@ -110,18 +116,17 @@ def check() -> tuple[list[str], bool]:
     ]
     attention = False
 
+    pinned = {name: _upstream_sha(path, PINNED_COMMIT) for name, path in FILES.items()}
     matching, known, differing = 0, [], []
     for name, upstream_path in FILES.items():
         local = COPY / name
         if not local.is_file():
             differing.append(f"`{name}` is missing from the copy")
-            continue
-        pinned = _upstream_sha(upstream_path, PINNED_COMMIT)
-        if pinned == _blob_sha(local):
+        elif pinned[name] == _blob_sha(local):
             matching += 1
         elif name in KNOWN_DIFFERENCES:
             known.append(name)
-        elif pinned is None:
+        elif pinned[name] is None:
             differing.append(
                 f"`{name}` is not at `{upstream_path}` in the pinned commit"
             )
@@ -137,29 +142,23 @@ def check() -> tuple[list[str], bool]:
         f"- {matching} of {len(FILES)} copied files match the pinned commit byte for byte."
     )
     if known:
-        report.append(
-            f"- Known differences, listed in NOTICE: {', '.join(f'`{k}`' for k in known)}."
-        )
+        report.append(f"- Known differences, listed in NOTICE: {_joined(known)}.")
     if differing:
         attention = True
-        report.append(
-            f"- **{len(differing)} copied file(s) differ from the pinned commit in a way not listed:**"
-        )
+        report.append("- **Unlisted differences from the pinned commit:**")
         report += [f"  - {d}" for d in differing]
 
     head = json.loads(_get(f"{API}/repos/{REPO}/commits/HEAD"))["sha"]
     moved = [
-        name
-        for name in WATCHED
-        if _upstream_sha(FILES[name], head) != _upstream_sha(FILES[name], PINNED_COMMIT)
+        name for name in WATCHED if _upstream_sha(FILES[name], head) != pinned[name]
     ]
     if moved:
         attention = True
         report.append(
-            f"- **SchemaStore has changed {', '.join(f'`{m}`' for m in moved)} since the pin** "
+            f"- **SchemaStore has changed {_joined(moved)} since the pin** "
             f"(default branch at `{head}`). Compare https://github.com/{REPO}/compare/{PINNED_COMMIT}...{head}, "
-            f"replace the copy from one commit, move `PINNED_COMMIT` here and the schema header's annotations, "
-            f"update NOTICE, and review the schema against the change."
+            f"replace the copy from one commit, move `PINNED_COMMIT` here and the commit in the schema "
+            f"header's `source` and annotations, update NOTICE, and review the schema against the change."
         )
     else:
         report.append(

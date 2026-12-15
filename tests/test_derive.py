@@ -671,3 +671,154 @@ def test_an_unreadable_export_stops_with_its_path(tmp_path):
     for path in (tmp_path / "missing.md", broken):
         with pytest.raises(SystemExit, match=str(path)):
             derive._exported(path)
+
+
+# --- branch filters --------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("pattern", "branch", "matches"),
+    [
+        ("main", "main", True),
+        ("main", "mainline", False),
+        ("refs/heads/main", "main", True),
+        ("releases/*", "releases/1.0", True),
+        ("releases/*", "releases/1.0/fix", False),
+        ("releases/**", "releases/1.0/fix", True),
+        ("v[12].0", "v2.0", True),
+        ("v[12].0", "v3.0", False),
+        ("ab+c", "abbc", True),
+        ("ab?c", "ac", True),
+        ("feature/\\*", "feature/x", False),
+    ],
+)
+def test_branch_filter_patterns(pattern, branch, matches):
+    """`*` stops at a slash and `**` does not; `?` and `+` act on the character before them."""
+    assert derive._branch_matches(derive._filter_regex(pattern), branch) is matches
+
+
+def test_branch_filters_admit_in_order():
+    """A later `!` pattern takes back an earlier match; `branches-ignore` admits what it does not name."""
+    spec = {"branches": ["releases/**", "!releases/**-alpha"]}
+    assert derive._admits(spec, "releases/1.0", [])
+    assert not derive._admits(spec, "releases/1.0-alpha", [])
+    assert not derive._admits(spec, "main", [])
+    assert not derive._admits(spec, None, [])
+    ignore = {"branches-ignore": ["gh-pages"]}
+    assert derive._admits(ignore, "main", [])
+    assert not derive._admits(ignore, "gh-pages", [])
+    assert not derive._admits(ignore, None, [])
+    assert derive._admits(ignore, None, ["refs/heads/gh-pages"])
+    assert derive._admits({"branches": ["**"]}, None, [])
+    assert derive._admits({"types": ["opened"]}, None, [])
+    # Every branch but one the ruleset excludes, by name or as the default.
+    negated = {"branches": ["**", "!gh-pages"]}
+    assert not derive._admits(negated, None, [])
+    assert derive._admits(negated, None, ["refs/heads/gh-pages"])
+    assert derive._admits({"branches": ["!gh-pages", "**"]}, None, [])
+    default = derive._excluded_refs(_ruleset(1, ["~ALL"], ["~DEFAULT_BRANCH"]), "main")
+    assert default == ["refs/heads/main"]
+    assert derive._admits({"branches-ignore": ["main"]}, None, default)
+
+
+def test_which_rulesets_apply():
+    """A repository's own ruleset applies, and so does one its export lists;
+    any other organization's ruleset applies by repository name alone."""
+    own = {"source_type": "Repository", "conditions": {"repository_id": {}}}
+    assert derive._applies(own, None)
+    named = {
+        "source_type": "Organization",
+        "conditions": {
+            "ref_name": {"include": ["~ALL"]},
+            "repository_name": {"include": ["re*"], "exclude": ["rest"]},
+        },
+    }
+    assert derive._applies(named, "example-org/repo")
+    assert not derive._applies(named, "example-org/rest")
+    assert not derive._applies(named, None)
+    by_property = {
+        "id": 7,
+        "source_type": "Organization",
+        "conditions": {"repository_property": {}},
+    }
+    assert not derive._applies(by_property, "example-org/repo")
+    assert derive._applies(by_property, "example-org/repo", [7])
+    assert derive.read_rulesets([RULESETS, RULESETS])["listed"] == [101, 202]
+
+
+def _ruleset(rid, include, exclude=(), enforcement="active"):
+    return {
+        "id": rid,
+        "source_type": "Repository",
+        "target": "branch",
+        "enforcement": enforcement,
+        "conditions": {
+            "ref_name": {"include": list(include), "exclude": list(exclude)}
+        },
+        "rules": [
+            {
+                "type": "required_status_checks",
+                "parameters": {
+                    "required_status_checks": [
+                        {"context": "test", "integration_id": 15368},
+                        {"context": "scan", "integration_id": 9999},
+                    ]
+                },
+            }
+        ],
+    }
+
+
+def _pending(tmp_path, on, rulesets):
+    """The branch filter findings for one workflow whose job `test` reports a check."""
+    workflows = tmp_path / ".github" / "workflows"
+    workflows.mkdir(parents=True)
+    job = {"runs-on": "ubuntu-latest", "steps": [{"run": "true"}]}
+    (workflows / "ci.yml").write_text(yaml.safe_dump({"on": on, "jobs": {"test": job}}))
+    evidence = {
+        "rulesets": rulesets,
+        "branch_rules": None,
+        "default_branch": "main",
+        "repository": "example-org/repo",
+    }
+    found = derive.derive(tmp_path, rulesets=evidence)["findings"]
+    return [f for f in found if "stays pending" in f]
+
+
+def test_a_branch_filter_leaves_a_required_check_pending(tmp_path):
+    """Only a branch the script can name counts, and only under an active ruleset."""
+    pending = _pending(
+        tmp_path,
+        {"pull_request": {"branches": ["main"]}},
+        [
+            _ruleset(1, ["~DEFAULT_BRANCH", "refs/heads/release", "refs/heads/v*"]),
+            _ruleset(2, ["~ALL"]),
+            _ruleset(3, ["refs/heads/dev"], enforcement="evaluate"),
+            _ruleset(4, ["refs/heads/dev"], exclude=["refs/heads/d*"]),
+        ],
+    )
+    assert pending == [
+        ".github/workflows/ci.yml: ruleset 1 requires 'test' on release, but the"
+        " workflow does not run for a pull request into release, so the check stays"
+        " pending there, which blocks the merge",
+        ".github/workflows/ci.yml: ruleset 2 requires 'test' on every branch, but the"
+        " workflow does not run for a pull request into every branch, so the check"
+        " stays pending on some, which blocks the merge",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("push", "is_pending"),
+    [
+        (None, False),
+        ({"paths": ["src/**"]}, False),
+        ({"branches-ignore": ["gh-pages"]}, False),
+        ({"branches": ["main"]}, True),
+        ({"tags": ["v*"]}, True),
+    ],
+)
+def test_a_push_runs_for_the_pull_requests_own_branch(tmp_path, push, is_pending):
+    """A push event that may run on any branch reports the check on the pull request's head."""
+    on = {"pull_request": {"branches": ["main"]}, "push": push}
+    pending = _pending(tmp_path, on, [_ruleset(1, ["refs/heads/release"])])
+    assert bool(pending) is is_pending

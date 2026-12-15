@@ -1,0 +1,7 @@
+# A composite action's output must set its value from an expression.
+action_uri: https://github.com/example-org/ci-workflows/actions/setup
+action_path: actions/setup/action.yml
+using: composite
+outputs:
+  - output_id: python-path
+    description: The path of the installed interpreter.

@@ -139,7 +139,8 @@ linkml:Sparqlpath xsd:string
           <ruleset_source> @linkml:String ? ;
           <ruleset_target> [ <https://w3id.org/lmodel/github-actions/GhaRulesetTarget#branch>
              <https://w3id.org/lmodel/github-actions/GhaRulesetTarget#tag>
-             <https://w3id.org/lmodel/github-actions/GhaRulesetTarget#push> ] ;
+             <https://w3id.org/lmodel/github-actions/GhaRulesetTarget#push>
+             <https://w3id.org/lmodel/github-actions/GhaRulesetTarget#repository> ] ;
           <enforcement> [ <https://w3id.org/lmodel/github-actions/GhaRulesetEnforcement#active>
              <https://w3id.org/lmodel/github-actions/GhaRulesetEnforcement#evaluate>
              <https://w3id.org/lmodel/github-actions/GhaRulesetEnforcement#disabled> ] ;
