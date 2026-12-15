@@ -17,14 +17,22 @@ sources:
   - id: website-readme.md
     resource: website/README.md
     title: what each page comes from, previewing and editing
+  - id: website-readme-data
+    resource: website/README.md
+    title: the row on tests/data in What the site shows
+    excerpt: the YAML and JSON files of each folder of `data/`, and `tests/data/valid` and `tests/data/invalid` beside the schema | a database of each, which the build makes and checks against the schema, with a page of its own under `browse/`
   - id: hugo.toml
     resource: website/hugo.toml
     title: docsExclude
+  - id: website-build-prerequisites
+    resource: website/scripts/build.sh
+    title: what the build needs and where the libraries come from
+    excerpt: "the libraries the pages run # from the npm registry through npm, at the versions and hashes hugo.toml # holds, so the build needs bash, git, uv and npm. ... The libraries the pages run, which assets/vendor/ keeps once fetched."
   - resource: NOTICE
     title: the Knowledge bundle section
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:06:55Z"
+  at: "2026-12-15T13:06:44Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -44,11 +52,11 @@ verified:
 - `CHANGELOG.md` becomes a page per release under `changelog/`;
 - each class, slot, enumeration and type of the schema, which LinkML's `gen-doc` writes, becomes a page under `schema/`, also at `elements/<Name>/`, where the schema's w3id rules point.
 
-`website/hugo.toml` leaves out `docs/templates-linkml/` and `docs/elements/`, the pages gen-doc keeps there, since the site builds the schema's pages afresh.[^hugo.toml] `site.toml` names no `browse` folder, so the site shows no data pages. It redirects `about` to the page built from `docs/about.md`, and each old address under `schema/` to the schema's page of the same name.
+`website/hugo.toml` leaves out `docs/templates-linkml/` and `docs/elements/`, the pages gen-doc keeps there, since the site builds the schema's pages afresh.[^hugo.toml] The build makes a database of the schema's examples in `tests/data/valid` and one of its counter-examples in `tests/data/invalid`, checks each against the schema, and gives each a page of its own under `browse/`.[^website-readme-data] `site.toml` names no `browse` folder of its own. It redirects `about` to the page built from `docs/about.md`, and each old address under `schema/` to the schema's page of the same name.
 
 ## Previewing it
 
-Previewing needs bash, git and uv. In `website/`, `scripts/build.sh` writes `dist/` with the search index, then checks every link between its pages. `scripts/build.sh serve` serves the site at `http://localhost:1313/github-actions/` and rebuilds it as you edit. `scripts/build.sh preview` serves the site as it will be published, at `http://localhost:1313/`. Hugo and Pagefind come from PyPI, at the versions `website/pyproject.toml` names and the hashes `website/uv.lock` holds.
+The build script needs bash, git, uv and npm.[^website-build-prerequisites] In `website/`, `scripts/build.sh` writes `dist/` with the search index, then checks every link between its pages. `scripts/build.sh serve` serves the site at `http://localhost:1313/github-actions/` and rebuilds it as you edit. `scripts/build.sh preview` serves the site as it will be published, at `http://localhost:1313/`. Hugo and Pagefind come from PyPI, at the versions `website/pyproject.toml` names and the hashes `website/uv.lock` holds. The libraries the pages run come from the npm registry, at the versions and hashes `website/hugo.toml` holds, and `website/assets/vendor/` keeps each once it is fetched.[^website-build-prerequisites]
 
 ## Publishing it
 
@@ -62,3 +70,5 @@ Change a page's words in the file it comes from: the README, a page under `docs/
 [^site.toml]: website/site.toml, the site's address, title and redirects
 [^website-readme.md]: website/README.md, the list of page sources, Preview it and What to edit
 [^hugo.toml]: website/hugo.toml, docsExclude and its comment
+[^website-readme-data]: website/README.md, the row on tests/data in What the site shows
+[^website-build-prerequisites]: website/scripts/build.sh, the header comment and the comment above vendor.sh

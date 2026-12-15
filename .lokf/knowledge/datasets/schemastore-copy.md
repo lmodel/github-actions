@@ -18,6 +18,10 @@ sources:
   - id: test_schema_rules.py
     resource: tests/test_schema_rules.py
     title: the tests that compare the schema with the copy
+  - id: test_schema_rules-entry-classes
+    resource: tests/test_schema_rules.py
+    title: test_entry_classes_hold_schemastores_keys
+    excerpt: An input, output or secret class has a field for every key SchemaStore gives the entry, by name or alias, and requires the keys SchemaStore requires. GhaActionOutput serves every kind of action, so GhaAction's rule requires `value` of a composite action's outputs, as SchemaStore does.
   - id: check_upstream_release.py
     resource: scripts/check_upstream_release.py
     title: the docstring, the pins and the comparison
@@ -31,7 +35,7 @@ sources:
     title: the exclude list
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T09:01:42Z"
+  at: "2026-12-15T13:06:06Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -57,7 +61,7 @@ CONTRIBUTING.md says to leave the folder as upstream wrote it, and to replace bo
 - the `GhaWorkflowInputType` enum holds the input types that SchemaStore lists;
 - the `triggers` pattern admits every event that SchemaStore names;
 - the key pattern of a job, of a reusable workflow's input, output or secret, and of an action's input or output, and the `uses` pattern of a calling job, are SchemaStore's;
-- each input, output and secret class has a field, by name or alias, for every key that SchemaStore gives the entry, and requires the keys that SchemaStore requires, except a composite action output's `value`, which `GhaActionOutput` cannot require, as it serves every kind of action.
+- each input, output and secret class has a field, by name or alias, for every key that SchemaStore gives the entry, and requires the keys that SchemaStore requires. `GhaActionOutput` serves every kind of action, so `GhaAction`'s rule requires `value` of a composite action's outputs, as SchemaStore does.[^test_schema_rules-entry-classes] The test checks that SchemaStore's schema takes the outputs from its `outputs-composite` definition when `runs.using` is `composite`, and that `GhaAction`'s rule has the same condition and requires `output_expression`, the field for `value`.
 
 ## The upstream watch
 
@@ -66,4 +70,5 @@ CONTRIBUTING.md says to leave the folder as upstream wrote it, and to replace bo
 [^notice]: NOTICE, the section SchemaStore's GitHub Actions schemas, by JSON Schema Store
 [^contributing.md]: CONTRIBUTING.md, the Before opening a pull request checklist
 [^test_schema_rules.py]: tests/test_schema_rules.py, the first seven tests
+[^test_schema_rules-entry-classes]: tests/test_schema_rules.py, the docstring of test_entry_classes_hold_schemastores_keys
 [^check_upstream_release.py]: scripts/check_upstream_release.py, the docstring, PINNED_COMMIT, FILES and KNOWN_DIFFERENCES

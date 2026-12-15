@@ -11,9 +11,10 @@ sources:
   - id: about.md
     resource: docs/about.md
     title: the naming paragraph
-  - id: readme.md
+  - id: readme-shared-names
     resource: README.md
     title: the Knowledge Trust Ladder (KTL) section
+    excerpt: No class, enum or type shares a name with LOKF's schema or with slsa's copy. A slot shares a name only where it carries LOKF's meaning and IRI (`description` and `required`)
   - id: linkmllint.yaml
     resource: .linkmllint.yaml
     title: the comment and the standard_naming rule
@@ -23,11 +24,15 @@ sources:
   - id: test_schema_rules.py
     resource: tests/test_schema_rules.py
     title: test_names_apart_from_lokf_and_slsa
+  - id: test_schema_rules-one-namespace
+    resource: tests/test_schema_rules.py
+    title: the docstring of test_names_apart_from_lokf_and_slsa
+    excerpt: A host imports the copy beside lokf.yaml and slsa's copy, and LinkML merges the three into one namespace.
   - resource: CONTRIBUTING.md
     title: the rules on names and conventions
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:20:55Z"
+  at: "2026-12-15T13:06:06Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -44,7 +49,7 @@ verified:
 
 ## Three schemas in one namespace
 
-The README says that a host imports the schema's adapt copy beside `lokf.yaml` and slsa's copy. It adds that LinkML merges the three into one namespace, where the last definition of a name wins silently.[^readme.md] So no class, enum or type shares a name with either, and a slot shares a name only where it carries LOKF's meaning and IRI: `description` and `required`.
+The test of names in `tests/test_schema_rules.py` says that a host imports the schema's adapt copy beside `lokf.yaml` and slsa's copy, and that LinkML merges the three into one namespace.[^test_schema_rules-one-namespace] The README says that no class, enum or type shares a name with either, and that a slot shares a name only where it carries LOKF's meaning and IRI: `description` and `required`.[^readme-shared-names]
 
 The core module's comments say how those two stay apart.[^github_actions_core.yaml] The `description` slot carries the IRI `schema:description`, so `lokf adapt` folds it into LOKF's slot and a bundle reads one `description` key. `required` is an attribute of `GhaRequiredMixin` rather than a slot, with the IRI `schema:valueRequired`, because `lokf adapt` keeps an attribute's name where it would rename a slot that shares one with `lokf.yaml`.
 
@@ -62,6 +67,7 @@ In the adapt copy, LOKF's `id` replaces each class's own identifier (`workflow_u
 
 [^about.md]: docs/about.md, the second paragraph
 [^linkmllint.yaml]: .linkmllint.yaml, the comment and rules
-[^readme.md]: README.md, the Knowledge Trust Ladder (KTL) section
+[^readme-shared-names]: README.md, the Knowledge Trust Ladder (KTL) section
 [^github_actions_core.yaml]: src/github_actions/schema/github_actions_core.yaml, the comments on description and on required
 [^test_schema_rules.py]: tests/test_schema_rules.py, test_names_apart_from_lokf_and_slsa
+[^test_schema_rules-one-namespace]: tests/test_schema_rules.py, the docstring of test_names_apart_from_lokf_and_slsa

@@ -3,7 +3,7 @@ type: Dataset
 id: https://w3id.org/lmodel/github-actions/knowledge/datasets/test-data
 genre: reference
 title: Test data and schema tests
-description: "Example instances of the github-actions schema in tests/data/: 11 valid files and 36 counter-examples, each named after the class it instantiates (GhaWorkflow-pull-request.yaml and the like), which tests/test_data.py holds to the validator; beside them, tests/test_schema_rules.py compares the schema with the SchemaStore copy, the adapt copy's names with LOKF's and slsa's, and the copy's mappings with its prefixes, tests/test_derive.py runs scripts/derive.py against the fixture repository in tests/derive/repo/, and tests/test_github_export.py runs scripts/github_export.py against fixed answers."
+description: "Example instances of the github-actions schema in tests/data/: 11 valid files and 37 counter-examples, each named after the class it instantiates (GhaWorkflow-pull-request.yaml and the like), which tests/test_data.py holds to the validator; beside them, tests/test_schema_rules.py compares the schema with the SchemaStore copy, the adapt copy's names with LOKF's and slsa's, and the copy's mappings with its prefixes, tests/test_derive.py runs scripts/derive.py against the fixture repository in tests/derive/repo/, and tests/test_github_export.py runs scripts/github_export.py against fixed answers."
 resource: tests/data
 about:
   - https://w3id.org/lmodel/github-actions/knowledge/datasets/github-actions-linkml-schema
@@ -19,9 +19,17 @@ sources:
   - id: test_schema_rules.py
     resource: tests/test_schema_rules.py
     title: the eleven tests and the neighbour comment
+  - id: test_schema_rules-entry-classes
+    resource: tests/test_schema_rules.py
+    title: test_entry_classes_hold_schemastores_keys
+    excerpt: An input, output or secret class has a field for every key SchemaStore gives the entry, by name or alias, and requires the keys SchemaStore requires. GhaActionOutput serves every kind of action, so GhaAction's rule requires `value` of a composite action's outputs, as SchemaStore does.
   - id: test_derive.py
     resource: tests/test_derive.py
-    title: the twenty-four tests and the fixture path
+    title: the twenty-nine tests and the fixture path
+  - id: test_derive-branch-filters
+    resource: tests/test_derive.py
+    title: the tests of branch filters
+    excerpt: Only a branch the script can name counts, and only under an active ruleset.
   - id: test_github_export.py
     resource: tests/test_github_export.py
     title: the docstring
@@ -38,7 +46,7 @@ sources:
     title: the examples output folder
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T09:01:42Z"
+  at: "2026-12-15T13:06:06Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -51,7 +59,7 @@ verified:
 
 ## The examples
 
-`tests/data/valid/` holds 11 files: 2 for `GhaWorkflow`, 1 for `GhaReusableWorkflow`, 2 for `GhaAction`, 2 for `GhaRepositoryRuleset`, 3 for `GhaRequiredStatusCheck` and 1 for `GhaDocument`. `GhaDocument-service.yaml` holds one repository's workflows, its reusable workflow, an action, its ruleset and the check the ruleset requires, which names the workflow that reports it. `tests/data/invalid/` holds 36 counter-examples: 13 for `GhaWorkflow`, 5 for `GhaReusableWorkflow`, 5 for `GhaAction`, 7 for `GhaRepositoryRuleset` and 6 for `GhaRequiredStatusCheck`. The two `problem/` folders hold no example yet. Every example names `example-org` or an `example.org` address.
+`tests/data/valid/` holds 11 files: 2 for `GhaWorkflow`, 1 for `GhaReusableWorkflow`, 2 for `GhaAction`, 2 for `GhaRepositoryRuleset`, 3 for `GhaRequiredStatusCheck` and 1 for `GhaDocument`. `GhaDocument-service.yaml` holds one repository's workflows, its reusable workflow, an action, its ruleset and the check the ruleset requires, which names the workflow that reports it. `tests/data/invalid/` holds 37 counter-examples: 13 for `GhaWorkflow`, 5 for `GhaReusableWorkflow`, 6 for `GhaAction`, 7 for `GhaRepositoryRuleset` and 6 for `GhaRequiredStatusCheck`. The two `problem/` folders hold no example yet. Every example names `example-org` or an `example.org` address.
 
 ## tests/test_data.py
 
@@ -67,7 +75,7 @@ Seven tests compare the schema with the [SchemaStore copy](schemastore-copy.md) 
 - the input types are SchemaStore's;
 - the trigger pattern admits every event SchemaStore names;
 - the key and `uses` patterns are SchemaStore's;
-- each input, output and secret class has a field for every key that SchemaStore gives the entry, and requires the keys that SchemaStore requires;
+- each input, output and secret class has a field for every key that SchemaStore gives the entry and requires the keys that SchemaStore requires, and `GhaAction`'s rule requires `value` of a composite action's outputs, as SchemaStore does;[^test_schema_rules-entry-classes]
 - no class, enum, type or subset name in `.lokf/schema/github-actions.yaml` appears in `.lokf/schema/lokf.yaml` or `tests/neighbours/slsa.yaml`, and a slot or attribute name they share carries the same IRI;
 - every mapping in `.lokf/schema/github-actions.yaml` is a CURIE whose prefix the copy binds, because a full address that no prefix covers makes every `lokf convert --schema` over the copy warn that it has no namespace;
 - each slot that names an inverse ranges over the inverse's domain, and the inverse over the slot's;
@@ -77,7 +85,7 @@ Seven tests compare the schema with the [SchemaStore copy](schemastore-copy.md) 
 
 ## tests/test_derive.py
 
-`tests/test_derive.py` holds the twenty-four tests of `scripts/derive.py`. They run the script against the fixture repository in `tests/derive/repo/`: six workflow files and two action files that show each of its rules.[^test_derive.py] They also read `tests/derive/rulesets.md` and `tests/derive/check-runs.md`, which hold what `scripts/github_export.py` prints. `tests/test_github_export.py` runs that script against fixed answers in place of the REST API.[^test_github_export.py] [Derive and check concepts from workflow files](../playbooks/derive-and-check.md) describes the script and its tests.
+`tests/test_derive.py` holds the twenty-nine tests of `scripts/derive.py`. They run the script against the fixture repository in `tests/derive/repo/`: six workflow files and two action files that show each of its rules.[^test_derive.py] They also read `tests/derive/rulesets.md` and `tests/derive/check-runs.md`, which hold what `scripts/github_export.py` prints. The last five tests cover branch filters: how a filter's patterns match a branch name, which rulesets apply to a repository, and when a branch filter leaves a required check pending. The test of a pending check says that only a branch the script can name counts, and only under an active ruleset.[^test_derive-branch-filters] `tests/test_github_export.py` runs that script against fixed answers in place of the REST API.[^test_github_export.py] [Derive and check concepts from workflow files](../playbooks/derive-and-check.md) describes the script and its tests.
 
 ## How they run
 
@@ -88,4 +96,6 @@ Seven tests compare the schema with the [SchemaStore copy](schemastore-copy.md) 
 [^test_schema_rules.py]: tests/test_schema_rules.py, the eleven test functions and the comment above COPY
 [^justfile]: justfile, the `test`, `_test-schema`, `_test-python` and `_test-examples` recipes
 [^test_derive.py]: tests/test_derive.py, the docstring and the fixture path
+[^test_derive-branch-filters]: tests/test_derive.py, the docstring of test_a_branch_filter_leaves_a_required_check_pending
+[^test_schema_rules-entry-classes]: tests/test_schema_rules.py, the docstring of test_entry_classes_hold_schemastores_keys
 [^test_github_export.py]: tests/test_github_export.py, the docstring

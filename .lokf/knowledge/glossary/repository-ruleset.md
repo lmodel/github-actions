@@ -26,7 +26,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T22:46:12Z"
+    at: "2026-12-15T13:06:12Z"
 ---
 
 # Repository ruleset
