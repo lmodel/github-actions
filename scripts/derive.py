@@ -499,13 +499,22 @@ def read_rulesets(paths: list[Path]) -> dict:
         "branch_rules": None,
         "default_branch": None,
         "repository": None,
+        "listed": [],
     }
     seen = set()
     for path in paths:
         data = _exported(path)
         if isinstance(data, dict) and "rulesets" in data:
             rulesets = data.get("rulesets") or []
-            evidence["repository"] = data.get("repository") or evidence["repository"]
+            if data.get("repository"):
+                # A repository's list holds the rulesets of its organization
+                # and enterprise that apply to it, beside its own.
+                evidence["repository"] = data["repository"]
+                evidence["listed"] += [
+                    r.get("id")
+                    for r in rulesets
+                    if r.get("id") not in evidence["listed"]
+                ]
             if data.get("branch_rules") is not None:
                 evidence["branch_rules"] = (evidence["branch_rules"] or []) + data[
                     "branch_rules"
@@ -639,6 +648,31 @@ def _branch_matches(regex: re.Pattern, branch: str) -> bool:
     return bool(regex.fullmatch(branch) or regex.fullmatch(f"refs/heads/{branch}"))
 
 
+def _excluded_refs(ruleset: dict, default_branch: str | None) -> list[str]:
+    """The refs a ruleset excludes, as fnmatch patterns of full refs.
+
+    `~ALL` matches every ref, and `~DEFAULT_BRANCH` the default branch's when
+    the evidence names it.
+    """
+    ref = (ruleset.get("conditions") or {}).get("ref_name") or {}
+    patterns = []
+    for pattern in map(str, ref.get("exclude") or []):
+        if pattern == "~ALL":
+            patterns.append("*")
+        elif pattern != "~DEFAULT_BRANCH":
+            patterns.append(pattern)
+        elif default_branch:
+            patterns.append("refs/heads/" + re.sub(r"([*?[])", r"[\1]", default_branch))
+    return patterns
+
+
+def _excluded(name: str, excluded: list[str]) -> bool:
+    """Whether a pattern in `excluded` matches a branch, or a filter pattern
+    read as a branch name, by its full ref."""
+    ref = name if name.startswith("refs/heads/") else f"refs/heads/{name}"
+    return any(fnmatch.fnmatchcase(ref, x) for x in excluded)
+
+
 def _admits(spec, branch: str | None, excluded: list[str]) -> bool:
     """Whether a pull request event runs for a pull request into the branch.
 
@@ -650,7 +684,16 @@ def _admits(spec, branch: str | None, excluded: list[str]) -> bool:
     if "branches" in spec:
         patterns = [str(p) for p in _list(spec["branches"])]
         if branch is None:
-            return "**" in patterns and not any(p.startswith("!") for p in patterns)
+            # A later pattern overrides an earlier one, so only a negation
+            # after the last `**` can leave a branch out.
+            if "**" not in patterns:
+                return False
+            last = len(patterns) - 1 - patterns[::-1].index("**")
+            return all(
+                _excluded(p[1:], excluded)
+                for p in patterns[last + 1 :]
+                if p.startswith("!")
+            )
         admitted = False
         for pattern in patterns:
             negated = pattern.startswith("!")
@@ -663,10 +706,7 @@ def _admits(spec, branch: str | None, excluded: list[str]) -> bool:
     if "branches-ignore" in spec:
         patterns = [str(p) for p in _list(spec["branches-ignore"])]
         if branch is None:
-            return all(
-                any(fnmatch.fnmatchcase(f"refs/heads/{p}", x) for x in excluded)
-                for p in patterns
-            )
+            return all(_excluded(p, excluded) for p in patterns)
         regexes = [_filter_regex(p) for p in patterns]
         return None in regexes or not any(_branch_matches(r, branch) for r in regexes)
     return True
@@ -695,15 +735,16 @@ def _runs_for(on, branch: str | None, excluded: list[str]) -> bool:
     return False
 
 
-def _applies(ruleset: dict, repository: str | None) -> bool:
-    """Whether a ruleset applies to the repository, as far as its conditions say.
+def _applies(ruleset: dict, repository: str | None, listed=()) -> bool:
+    """Whether a ruleset applies to the repository, as far as the evidence says.
 
-    A repository's own ruleset does. An organization's applies when its
-    `repository_name` condition admits the repository's name. One that selects
-    repositories in any other way, or by name when the evidence names no
-    repository, is left out.
+    A repository's own ruleset does, and so does one whose id is in `listed`,
+    since a repository's export lists only the rulesets that apply to it.
+    An organization's applies when its `repository_name` condition admits the
+    repository's name. One that selects repositories in any other way, or by
+    name when the evidence names no repository, is left out.
     """
-    if ruleset.get("source_type") == "Repository":
+    if ruleset.get("source_type") == "Repository" or ruleset.get("id") in listed:
         return True
     conditions = ruleset.get("conditions") or {}
     if set(conditions) - {"ref_name", "repository_name"}:
@@ -732,7 +773,7 @@ def _ruleset_branches(ruleset: dict, default_branch: str | None) -> list[str | N
     branch the ruleset also excludes is left out.
     """
     ref = (ruleset.get("conditions") or {}).get("ref_name") or {}
-    excluded = [str(p) for p in ref.get("exclude") or []]
+    excluded = _excluded_refs(ruleset, default_branch)
     branches: list[str | None] = []
     for pattern in map(str, ref.get("include") or []):
         if pattern == "~ALL":
@@ -743,12 +784,7 @@ def _ruleset_branches(ruleset: dict, default_branch: str | None) -> list[str | N
             branch = pattern.removeprefix("refs/heads/")
         else:
             continue
-        if branch is not None and any(
-            x == "~ALL"
-            or (x == "~DEFAULT_BRANCH" and branch == default_branch)
-            or fnmatch.fnmatchcase(f"refs/heads/{branch}", x)
-            for x in excluded
-        ):
+        if "*" in excluded or (branch is not None and _excluded(branch, excluded)):
             continue
         if branch not in branches:
             branches.append(branch)
@@ -769,11 +805,12 @@ def branch_findings(
         if (
             ruleset.get("enforcement") != "active"
             or (ruleset.get("target") or "branch") != "branch"
-            or not _applies(ruleset, evidence.get("repository"))
+            or not _applies(
+                ruleset, evidence.get("repository"), evidence.get("listed") or ()
+            )
         ):
             continue
-        ref = (ruleset.get("conditions") or {}).get("ref_name") or {}
-        excluded = [str(p) for p in ref.get("exclude") or []]
+        excluded = _excluded_refs(ruleset, evidence.get("default_branch"))
         branches = _ruleset_branches(ruleset, evidence.get("default_branch"))
         for entry, _ in _required(ruleset.get("rules")):
             if entry.get("integration_id") not in (None, ACTIONS_APP_ID):

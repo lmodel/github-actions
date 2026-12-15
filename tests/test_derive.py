@@ -711,10 +711,19 @@ def test_branch_filters_admit_in_order():
     assert derive._admits(ignore, None, ["refs/heads/gh-pages"])
     assert derive._admits({"branches": ["**"]}, None, [])
     assert derive._admits({"types": ["opened"]}, None, [])
+    # Every branch but one the ruleset excludes, by name or as the default.
+    negated = {"branches": ["**", "!gh-pages"]}
+    assert not derive._admits(negated, None, [])
+    assert derive._admits(negated, None, ["refs/heads/gh-pages"])
+    assert derive._admits({"branches": ["!gh-pages", "**"]}, None, [])
+    default = derive._excluded_refs(_ruleset(1, ["~ALL"], ["~DEFAULT_BRANCH"]), "main")
+    assert default == ["refs/heads/main"]
+    assert derive._admits({"branches-ignore": ["main"]}, None, default)
 
 
 def test_which_rulesets_apply():
-    """A repository's own ruleset applies; an organization's applies by repository name alone."""
+    """A repository's own ruleset applies, and so does one its export lists;
+    any other organization's ruleset applies by repository name alone."""
     own = {"source_type": "Repository", "conditions": {"repository_id": {}}}
     assert derive._applies(own, None)
     named = {
@@ -728,10 +737,13 @@ def test_which_rulesets_apply():
     assert not derive._applies(named, "example-org/rest")
     assert not derive._applies(named, None)
     by_property = {
+        "id": 7,
         "source_type": "Organization",
         "conditions": {"repository_property": {}},
     }
     assert not derive._applies(by_property, "example-org/repo")
+    assert derive._applies(by_property, "example-org/repo", [7])
+    assert derive.read_rulesets([RULESETS, RULESETS])["listed"] == [101, 202]
 
 
 def _ruleset(rid, include, exclude=(), enforcement="active"):
