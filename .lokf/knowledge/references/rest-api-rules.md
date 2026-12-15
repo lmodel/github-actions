@@ -21,7 +21,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-12-15T13:06:06Z"
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # GitHub REST API rules and check runs

@@ -21,7 +21,11 @@ sources:
   - id: derive-applies
     resource: scripts/derive.py
     title: the docstring of _applies
-    excerpt: A repository's own ruleset does. An organization's applies when its `repository_name` condition admits the repository's name. One that selects repositories in any other way, or by name when the evidence names no repository, is left out.
+    excerpt: A repository's own ruleset does, and so does one whose id is in `listed`, since a repository's export lists only the rulesets that apply to it. An organization's applies when its `repository_name` condition admits the repository's name. One that selects repositories in any other way, or by name when the evidence names no repository, is left out.
+  - id: derive-admits
+    resource: scripts/derive.py
+    title: the docstrings of _excluded_refs and _admits
+    excerpt: "`~ALL` matches every ref, and `~DEFAULT_BRANCH` the default branch's when the evidence names it. ... With no branch, it says whether the event runs for a pull request into every branch but those the ruleset patterns in `excluded` leave out."
   - id: derive-actions-app
     resource: scripts/derive.py
     title: ACTIONS_APP_ID and the test that branch_findings makes of it
@@ -54,7 +58,7 @@ sources:
     title: the fixture repository and the two export files
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:44Z"
+  at: "2026-12-15T14:28:28Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -148,7 +152,7 @@ With `--rulesets`, the script also finds a required check that stays pending bec
 - GitHub Actions can report it, because its `integration_id` is 15368 or not given;[^derive-actions-app]
 - a top-level workflow reports it.
 
-A repository's own ruleset applies to the repository. An organization's ruleset applies when its `repository_name` condition admits the name of the repository that an export names. An organization's ruleset that selects repositories in any other way, or by name when no export names the repository, is left out.[^derive-applies]
+A repository's own ruleset applies to the repository, and so does any ruleset that the repository's export lists, because that list holds only the rulesets that apply to it. An organization's ruleset that only the organization's export holds applies when its `repository_name` condition admits the name of the repository that an export names. One that selects repositories in any other way, or by name when no export names the repository, is left out.[^derive-applies]
 
 The script tests each branch that the ruleset targets and that it can name:[^derive-ruleset-branches]
 
@@ -156,7 +160,7 @@ The script tests each branch that the ruleset targets and that it can name:[^der
 - `~DEFAULT_BRANCH` names the default branch, when an export names it;
 - `~ALL` stands for every branch.
 
-It leaves out a branch that the ruleset also excludes, and it does not test a pattern with a wildcard. The check is a finding when no event of the workflows that report it runs for a pull request into the branch, because the check then stays pending and blocks the merge. A `pull_request` or `pull_request_target` event runs when its `branches` or `branches-ignore` filter admits the branch. A `push` event runs for the pull request's own branch, which the script cannot know, so it counts unless it names the branches it runs for or filters tags alone.[^derive-push-event]
+It leaves out a branch that the ruleset also excludes, and it does not test a pattern with a wildcard. For `~ALL`, a branch filter that leaves out only branches that the ruleset excludes, by name or as `~DEFAULT_BRANCH`, still counts as running for every branch the ruleset targets.[^derive-admits] The check is a finding when no event of the workflows that report it runs for a pull request into the branch, because the check then stays pending and blocks the merge. A `pull_request` or `pull_request_target` event runs when its `branches` or `branches-ignore` filter admits the branch. A `push` event runs for the pull request's own branch, which the script cannot know, so it counts unless it names the branches it runs for or filters tags alone.[^derive-push-event]
 
 With `--check-runs`, a required check that no check run or status on the commit matched is drift, and so is a run of that name from an app other than its `integration_id`. When a skip condition can leave the check pending, a missing run is a finding instead, and it names the caller's run that GitHub recorded as skipped. A matched run that was skipped is a finding too, since GitHub counts a skipped check as passed.
 
@@ -177,13 +181,14 @@ SECURITY.md says that neither script runs in a workflow of this repository.[^sec
 - that `--check` passes a matching bundle and reports each kind of drift, including an unexplained skip condition;
 - that a check another app reports, and a check of a job in another repository's workflow, are findings and not drift;
 - each form that `--rulesets` reads, a file it cannot read, and what `--rulesets` and `--check-runs` find;
-- how a branch filter's patterns admit a branch, which rulesets apply to a repository, and when a branch filter leaves a required check pending, a `push` event included.
+- how a branch filter's patterns admit a branch, how a ruleset's exclusions count, which rulesets apply to a repository, and when a branch filter leaves a required check pending, a `push` event included.
 
-`tests/test_github_export.py` replaces the REST API with fixed answers.[^test_github_export.py] Its tests cover the pinned API version, paging, both commands, the Markdown that derive.py reads back, where the token goes, and the arguments the script refuses. The README says that the fixtures show each rule. `just test` runs these tests with the other pytest tests.
+`tests/test_github_export.py` replaces the REST API with fixed answers.[^test_github_export.py] Its tests cover the pinned API version, paging, both commands, the Markdown that derive.py reads back, where the token goes, and the arguments the script refuses. The README says that the fixtures show each rule but the branch filters, whose cases the tests write themselves. `just test` runs these tests with the other pytest tests.
 
 [^derive.py]: scripts/derive.py, the docstring, the options and the comparisons
 [^derive-branch-filter]: scripts/derive.py, the docstring's paragraph on a branch filter
 [^derive-applies]: scripts/derive.py, the docstring of `_applies`
+[^derive-admits]: scripts/derive.py, the docstrings of `_excluded_refs` and `_admits`
 [^derive-actions-app]: scripts/derive.py, `ACTIONS_APP_ID` and the test that `branch_findings` makes of it
 [^derive-ruleset-branches]: scripts/derive.py, the docstring of `_ruleset_branches`
 [^derive-push-event]: scripts/derive.py, the docstring of `_runs_for`

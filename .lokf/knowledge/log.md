@@ -2,6 +2,9 @@
 
 ## 2026-12-15
 
+* **Changed**: The derive playbook says that every ruleset a repository's export lists applies to it, and that for `~ALL` a branch filter that leaves out only branches the ruleset excludes still counts as running everywhere, as derive.py now does.
+* **Changed**: The validation playbook lists the composite action's output rule among those the generated models leave unchecked, and says that a counter-example must fail on its one constraint alone, as `docs/index.md` and `tests/test_data.py` now say.
+* **Changed**: Test data says that a counter-example must fail on its one constraint alone, which `tests/test_data.py` now asserts.
 * **Changed**: The derive playbook counts eleven workflow concepts, with those of the CodeQL and Scorecard workflows.
 * **Changed**: The site concept says that the build serves a database of the schema's examples and one of its counter-examples, each with a page under `browse/`, as the site's README says.
 * **Changed**: The release playbook says that the knowledge release attaches the schema copy and the bundle when either changed, and that its `force` input repairs a release's assets, as CONTRIBUTING.md says.

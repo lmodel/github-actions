@@ -41,6 +41,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-12-15T13:06:44Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-15T14:28:28Z"
 ---
 
 # Review a pull request with ktl-docent

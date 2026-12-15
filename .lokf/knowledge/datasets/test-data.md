@@ -46,7 +46,7 @@ sources:
     title: the examples output folder
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:06Z"
+  at: "2026-12-15T14:28:28Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -63,7 +63,7 @@ verified:
 
 ## tests/test_data.py
 
-The first test loads each valid file into the generated dataclass of the class its name gives. The other two validate every file with `linkml.validator` against `src/github_actions/schema/github_actions.yaml`: a valid example must pass, and a counter-example must fail.[^test_data.py] A comment says that the JSON Schema the validator generates is the one check that applies every constraint.
+The first test loads each valid file into the generated dataclass of the class its name gives. The other two validate every file with `linkml.validator` against `src/github_actions/schema/github_actions.yaml`: a valid example must pass, and a counter-example must fail on the one constraint it breaks and on nothing else.[^test_data.py] A comment says that the JSON Schema the validator generates is the one check that applies every constraint.
 
 ## tests/test_schema_rules.py
 
