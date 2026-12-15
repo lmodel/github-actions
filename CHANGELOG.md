@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release, so the first release is `0.1.0`. 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+
 ### Added
 
 - **`derive.py --rulesets` reports a required check that no event of its workflow runs for on a branch an active ruleset targets**, such as a branch that a branch filter leaves out, because the check then stays pending.
