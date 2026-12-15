@@ -207,6 +207,10 @@ class GhaRulesetTarget(str, Enum):
     """
     Pushes, by the files they change.
     """
+    repository = "repository"
+    """
+    Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility.
+    """
 
 
 class GhaRulesetEnforcement(str, Enum):
@@ -714,7 +718,7 @@ class GhaActionOutput(GhaOutput):
 
 class GhaRepositoryRuleset(ConfiguredBaseModel):
     """
-    A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.
+    A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'aliases': ['ruleset'],
          'class_uri': 'gha:RepositoryRuleset',

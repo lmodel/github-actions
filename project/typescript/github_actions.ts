@@ -62,6 +62,8 @@ export enum GhaRulesetTarget {
     tag = "tag",
     /** Pushes, by the files they change. */
     push = "push",
+    /** Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility. */
+    repository = "repository",
 };
 /**
 * Whether GitHub enforces a ruleset, as the REST field `enforcement` names it.
@@ -228,7 +230,7 @@ export interface GhaActionOutput extends GhaOutput {
 
 
 /**
- * A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.
+ * A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.
  */
 export interface GhaRepositoryRuleset {
     /** The status checks the ruleset's required_status_checks rule requires, each a concept of its own. */

@@ -10,7 +10,7 @@ import java.util.List;
 import lombok.*;
 
 /**
-  A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.
+  A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.
 **/
 @Data
 @EqualsAndHashCode(callSuper=false)

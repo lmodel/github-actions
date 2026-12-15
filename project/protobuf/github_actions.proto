@@ -79,7 +79,7 @@ message GhaOutput {
   // The key a caller reads the output by.
   string output_id = 3;
 }
-// A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.
+// A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.
 message GhaRepositoryRuleset {
   // The status checks the ruleset's required_status_checks rule requires, each a concept of its own.
   repeated GhaRequiredStatusCheck requires_check = 1;
@@ -245,6 +245,7 @@ enum GhaRulesetTarget {
   GHA_RULESET_TARGET_BRANCH = 1;
   GHA_RULESET_TARGET_TAG = 2;
   GHA_RULESET_TARGET_PUSH = 3;
+  GHA_RULESET_TARGET_REPOSITORY = 4;
 }
 // Who hosts the runner a job runs on, as GitHub's build type records it.
 enum GhaRunnerEnvironment {

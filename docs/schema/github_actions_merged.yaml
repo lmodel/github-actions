@@ -418,6 +418,7 @@ enums:
     from_schema: https://w3id.org/lmodel/github-actions
     see_also:
     - https://docs.github.com/en/rest/repos/rules
+    - https://docs.github.com/en/rest/orgs/rules
     permissible_values:
       branch:
         text: branch
@@ -428,6 +429,10 @@ enums:
       push:
         text: push
         description: Pushes, by the files they change.
+      repository:
+        text: repository
+        description: 'Repositories, for an organization''s repository policy: who
+          may create, delete or transfer them, their names and their visibility.'
   GhaRulesetEnforcement:
     name: GhaRulesetEnforcement
     description: Whether GitHub enforces a ruleset, as the REST field `enforcement`
@@ -1643,7 +1648,7 @@ classes:
     name: GhaRepositoryRuleset
     description: 'A ruleset: named rules that GitHub enforces on the branches, tags
       or pushes of a repository, or of every repository in an organization or enterprise
-      that it targets.'
+      that it targets. A repository policy targets the repositories themselves.'
     comments:
     - SLSA's Source track calls such rules technical controls on protected named references,
       and asks that their meaning be documented and their enforcement recorded in

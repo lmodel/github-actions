@@ -9,6 +9,7 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 ### Fixed
 
 - **The shell lint runs the runner image's shellcheck instead of downloading one.**
+- **`ruleset_target` admits `repository`, which GitHub's REST API gives an organization's repository policy.**
 
 ### Changed
 

@@ -469,7 +469,8 @@
       "description": "What a ruleset applies to, as the REST field `target` names it.",
       "from_schema": "https://w3id.org/lmodel/github-actions",
       "see_also": [
-        "https://docs.github.com/en/rest/repos/rules"
+        "https://docs.github.com/en/rest/repos/rules",
+        "https://docs.github.com/en/rest/orgs/rules"
       ],
       "permissible_values": {
         "branch": {
@@ -483,6 +484,10 @@
         "push": {
           "text": "push",
           "description": "Pushes, by the files they change."
+        },
+        "repository": {
+          "text": "repository",
+          "description": "Repositories, for an organization's repository policy: who may create, delete or transfer them, their names and their visibility."
         }
       }
     },
@@ -1912,7 +1917,7 @@
     },
     "GhaRepositoryRuleset": {
       "name": "GhaRepositoryRuleset",
-      "description": "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.",
+      "description": "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.",
       "comments": [
         "SLSA's Source track calls such rules technical controls on protected named references, and asks that their meaning be documented and their enforcement recorded in attestations; the slsa schema models that evidence.",
         "Of the rules' parameters, only those of required_status_checks are modelled, as GhaRequiredStatusCheck; rule_types says which other rules the ruleset holds."

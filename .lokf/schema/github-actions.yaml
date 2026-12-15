@@ -408,7 +408,8 @@ classes:
     aliases:
     - ruleset
     description: 'A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository,
-      or of every repository in an organization or enterprise that it targets.'
+      or of every repository in an organization or enterprise that it targets. A repository policy targets
+      the repositories themselves.'
     see_also:
     - https://docs.github.com/en/rest/repos/rules
     - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
@@ -781,6 +782,7 @@ enums:
     description: What a ruleset applies to, as the REST field `target` names it.
     see_also:
     - https://docs.github.com/en/rest/repos/rules
+    - https://docs.github.com/en/rest/orgs/rules
     permissible_values:
       branch:
         description: Branches; GitHub's default.
@@ -788,6 +790,9 @@ enums:
         description: Tags.
       push:
         description: Pushes, by the files they change.
+      repository:
+        description: 'Repositories, for an organization''s repository policy: who may create, delete or
+          transfer them, their names and their visibility.'
   GhaRulesetEnforcement:
     description: Whether GitHub enforces a ruleset, as the REST field `enforcement` names it.
     see_also:

@@ -1,0 +1,6 @@
+ruleset_uri: https://github.com/organizations/example-org/settings/rules/21
+ruleset_id: 21
+ruleset_source_type: Organization
+ruleset_source: example-org
+ruleset_target: repository
+enforcement: active

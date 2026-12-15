@@ -286,7 +286,7 @@
         },
         "GhaRepositoryRuleset": {
             "additionalProperties": false,
-            "description": "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets.",
+            "description": "A ruleset: named rules that GitHub enforces on the branches, tags or pushes of a repository, or of every repository in an organization or enterprise that it targets. A repository policy targets the repositories themselves.",
             "properties": {
                 "bypass_actors": {
                     "description": "The actors who may bypass the ruleset.",
@@ -605,7 +605,8 @@
             "enum": [
                 "branch",
                 "tag",
-                "push"
+                "push",
+                "repository"
             ],
             "title": "GhaRulesetTarget",
             "type": "string"
