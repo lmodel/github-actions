@@ -60,7 +60,7 @@ sources:
   - resource: knowledge_bundle
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:44Z"
+  at: "2026-12-15T16:29:35Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -89,7 +89,7 @@ Each concept derived from a file or folder of this repository names it by its pa
 | the eleven files in `.github/workflows/`, `lychee.toml`, `.markdownlint-cli2.jsonc` | the eleven `workflows/` concepts | re-read each file's `on` keys, its top-level `permissions`, and each job's id, `name`, `runs-on` and `permissions`, which the derivation check above compares too; check that none names `workflow_call`; re-read the exclusions and the remap in `lychee.toml` and the ignores and the rules turned off in `.markdownlint-cli2.jsonc` |
 | `website/` | `services/documentation-site` | re-read `site.toml` and `website/README.md` |
 | `NOTICE`, `LICENSE`, the License sections of `README.md` and `CONTRIBUTING.md` | `policies/license-and-attribution` | re-read each third-party entry |
-| `SECURITY.md`, `.github/dependabot.yml` | `policies/security-policy` | re-read the table of surfaces and the settings not yet in force |
+| `SECURITY.md`, `.github/dependabot.yml` | `policies/security-policy` | re-read the table of surfaces and the repository settings |
 | `AI_COVENANT.md` | `policies/ai-covenant` | re-read the project note and the section on agent automation |
 | `docent/`, the `docent/` line of the README's Repository Structure section | `playbooks/review-a-pull-request` | re-read the prompt's steps, the slot names it compares and the note above the example |
 | GitHub's workflow syntax, reusable workflows and metadata syntax pages, the REST API's rules and check runs pages, and GitHub's build type at `https://actions.github.io/buildtypes/workflow/v1` | the four `references/` | external authorities, read on the date the schema header gives; the pages are versionless, so re-read them when that date moves |

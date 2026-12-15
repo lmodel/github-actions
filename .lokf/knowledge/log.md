@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+* **Changed**: Security policy says that a ruleset holds the `v*` release tags and that secret scanning with push protection is on, as SECURITY.md now does. Required reviewers on the `release` Environment are the one setting still not in force.
+* **Changed**: Repository ruleset adds the ruleset on the `v*` tags, which SECURITY.md now names beside the one on `main`.
+* **Changed**: Release the schema cites the one setting that SECURITY.md still lists as not in force, required reviewers on the `release` Environment.
+* **Changed**: the source map's SECURITY.md row says to re-read all the repository settings, since SECURITY.md now names those in force too.
 * **Changed**: The derive playbook says that every ruleset a repository's export lists applies to it, and that for `~ALL` a branch filter that leaves out only branches the ruleset excludes still counts as running everywhere, as derive.py now does.
 * **Changed**: The validation playbook lists the composite action's output rule among those the generated models leave unchecked, and says that a counter-example must fail on its one constraint alone, as `docs/index.md` and `tests/test_data.py` now say.
 * **Changed**: Test data says that a counter-example must fail on its one constraint alone, which `tests/test_data.py` now asserts.

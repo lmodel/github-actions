@@ -17,12 +17,13 @@ sources:
   - id: docs-index.md
     resource: docs/index.md
     title: the rules with no check
-  - id: security.md
+  - id: security-rulesets
     resource: SECURITY.md
-    title: the ruleset on main
+    title: the rulesets on main and on the v* tags
+    excerpt: A ruleset on `main` blocks deletion and force-pushes and keeps the history linear. A ruleset on tags matching `v*` blocks moving or deleting them.
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T09:01:42Z"
+  at: "2026-12-15T16:29:35Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -49,8 +50,8 @@ A comment says that SLSA's Source track calls such rules technical controls on p
 
 ## In this repository
 
-SECURITY.md says that a ruleset on `main`, a repository setting rather than a file, blocks deletion and force-pushes and keeps the history linear.[^security.md]
+SECURITY.md says that a ruleset on `main`, a repository setting rather than a file, blocks deletion and force-pushes and keeps the history linear, and that a ruleset on tags matching `v*` blocks moving or deleting them.[^security-rulesets]
 
 [^github_actions_rules.yaml]: src/github_actions/schema/github_actions_rules.yaml, GhaRepositoryRuleset, GhaBypassActor and the enums
 [^docs-index.md]: docs/index.md, the Validating data section
-[^security.md]: SECURITY.md, the paragraph after the table
+[^security-rulesets]: SECURITY.md, the paragraph after the table
