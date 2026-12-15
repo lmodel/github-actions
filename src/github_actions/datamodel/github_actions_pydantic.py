@@ -636,6 +636,15 @@ class GhaAction(ConfiguredBaseModel):
                       'title and description in a knowledge bundle, so the class adds '
                       'neither.'],
          'from_schema': 'https://w3id.org/lmodel/github-actions/github_actions_action',
+         'rules': [{'description': 'Each output of a composite action takes its value '
+                                   "from an expression, the metadata file's `value` "
+                                   'key.',
+                    'open_world': True,
+                    'postconditions': {'slot_conditions': {'outputs': {'name': 'outputs',
+                                                                       'range_expression': {'slot_conditions': {'output_expression': {'name': 'output_expression',
+                                                                                                                                      'value_presence': 'PRESENT'}}}}}},
+                    'preconditions': {'slot_conditions': {'using': {'equals_string': 'composite',
+                                                                    'name': 'using'}}}}],
          'see_also': ['https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax'],
          'slot_usage': {'inputs': {'description': 'The inputs under the metadata '
                                                   "file's `inputs` key.",

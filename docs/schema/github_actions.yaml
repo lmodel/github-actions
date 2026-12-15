@@ -2020,6 +2020,24 @@ classes:
         range: GhaActionRuntime
         required: true
     class_uri: gha:Action
+    rules:
+    - preconditions:
+        slot_conditions:
+          using:
+            name: using
+            equals_string: composite
+      postconditions:
+        slot_conditions:
+          outputs:
+            name: outputs
+            range_expression:
+              slot_conditions:
+                output_expression:
+                  name: output_expression
+                  value_presence: PRESENT
+      open_world: true
+      description: Each output of a composite action takes its value from an expression,
+        the metadata file's `value` key.
   GhaActionInput:
     name: GhaActionInput
     definition_uri: https://w3id.org/lmodel/github-actions/GhaActionInput

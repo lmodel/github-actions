@@ -129,10 +129,20 @@ def test_key_and_uses_patterns_are_schemastores():
 def test_entry_classes_hold_schemastores_keys():
     """An input, output or secret class has a field for every key SchemaStore
     gives the entry, by name or alias, and requires the keys SchemaStore
-    requires. A composite action's output also needs `value`, which
-    GhaActionOutput cannot require, as it serves every kind of action."""
+    requires. GhaActionOutput serves every kind of action, so GhaAction's rule
+    requires `value` of a composite action's outputs, as SchemaStore does."""
     sv = _view()
     composite = _entry(ACTION_JSON["definitions"]["outputs-composite"])
+    assert ACTION_JSON["if"]["properties"]["runs"]["properties"]["using"] == {
+        "const": "composite"
+    }
+    assert ACTION_JSON["then"]["properties"]["outputs"] == {
+        "$ref": "#/definitions/outputs-composite"
+    }
+    (rule,) = sv.get_class("GhaAction").rules
+    assert rule.preconditions.slot_conditions["using"].equals_string == "composite"
+    member = rule.postconditions.slot_conditions["outputs"].range_expression
+    assert member.slot_conditions["output_expression"].value_presence == "PRESENT"
     cases = [
         ("GhaWorkflowInput", _entry(WORKFLOW_CALL["properties"]["inputs"])),
         ("GhaWorkflowOutput", _entry(WORKFLOW_CALL["properties"]["outputs"])),
@@ -149,6 +159,7 @@ def test_entry_classes_hold_schemastores_keys():
         ours = {s.name for s in slots if s.required and s.range != "gha_identifier"}
         theirs = {fields[key] for key in entry.get("required", [])}
         if entry is composite:
+            # GhaAction's rule, checked above, requires it instead.
             theirs.remove("output_expression")
         assert ours == theirs, cls
 

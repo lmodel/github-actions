@@ -3,6 +3,16 @@
         "GhaAction": {
             "additionalProperties": false,
             "description": "An action: a directory whose `action.yml` or `action.yaml` file names its inputs, its outputs and the runtime that executes it. A workflow step runs it with `uses`.",
+            "if": {
+                "properties": {
+                    "using": {
+                        "const": "composite"
+                    }
+                },
+                "required": [
+                    "using"
+                ]
+            },
             "properties": {
                 "action_path": {
                     "description": "The metadata file's path from the repository root.",
@@ -44,6 +54,25 @@
                 "action_path",
                 "using"
             ],
+            "then": {
+                "properties": {
+                    "outputs": {
+                        "items": {
+                            "allOf": [
+                                {
+                                    "properties": {
+                                        "output_expression": {}
+                                    },
+                                    "required": [
+                                        "output_expression"
+                                    ]
+                                }
+                            ]
+                        },
+                        "type": "array"
+                    }
+                }
+            },
             "title": "GhaAction",
             "type": "object"
         },

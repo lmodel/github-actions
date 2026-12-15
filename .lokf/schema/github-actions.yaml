@@ -363,6 +363,21 @@ classes:
       outputs:
         description: The outputs under the metadata file's `outputs` key.
         range: GhaActionOutput
+    rules:
+    - description: Each output of a composite action takes its value from an expression, the metadata
+        file's `value` key.
+      open_world: true
+      preconditions:
+        slot_conditions:
+          using:
+            equals_string: composite
+      postconditions:
+        slot_conditions:
+          outputs:
+            range_expression:
+              slot_conditions:
+                output_expression:
+                  value_presence: PRESENT
     attributes:
       action_path:
         description: The metadata file's path from the repository root.

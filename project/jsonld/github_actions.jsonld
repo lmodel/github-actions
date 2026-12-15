@@ -2429,6 +2429,42 @@
         }
       ],
       "class_uri": "https://w3id.org/lmodel/github-actions/Action",
+      "rules": [
+        {
+          "preconditions": {
+            "slot_conditions": [
+              {
+                "name": "using",
+                "equals_string": "composite",
+                "@type": "SlotDefinition"
+              }
+            ],
+            "@type": "AnonymousClassExpression"
+          },
+          "postconditions": {
+            "slot_conditions": [
+              {
+                "name": "outputs",
+                "range_expression": {
+                  "slot_conditions": [
+                    {
+                      "name": "output_expression",
+                      "value_presence": "PRESENT",
+                      "@type": "SlotDefinition"
+                    }
+                  ],
+                  "@type": "AnonymousClassExpression"
+                },
+                "@type": "SlotDefinition"
+              }
+            ],
+            "@type": "AnonymousClassExpression"
+          },
+          "open_world": true,
+          "description": "Each output of a composite action takes its value from an expression, the metadata file's `value` key.",
+          "@type": "ClassRule"
+        }
+      ],
       "@type": "ClassDefinition"
     },
     {

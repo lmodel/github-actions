@@ -13,6 +13,7 @@ The `v0.0.0` tag is a baseline, not a release, so the first release is `0.1.0`. 
 
 ### Changed
 
+- **Each output of a composite action must set `value`, as GitHub's metadata syntax requires**, so an action file without it no longer validates.
 - **The SchemaStore copy is at commit [`d3a5e81`](https://github.com/SchemaStore/schemastore/compare/f7c2f3bcb512651bd980ed6896639ea8ded9ddf0...d3a5e81083376e1595bb4e5f2bc040cc18ba9bac)**, whose new `image_version` event the trigger pattern already admits; its other changes touch nothing the schema models.
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.73.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.71.0...v0.73.0), which mends the failing daily sync and brings the new website style.**
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.75.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.73.0...v0.75.0).**
