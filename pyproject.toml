@@ -69,13 +69,15 @@ skip = [
   "website/uv.lock",
 ]
 
-# Reminder: words have to be lowercased for the ignore-words-list
-ignore-words-list = "linke"
+# Reminder: words have to be lowercased for the ignore-words-list.
+# `intoto` is the suffix of an in-toto attestation file, `.intoto.jsonl`.
+ignore-words-list = "linke,intoto"
 quiet-level = 3
 
 # Ref.: https://github.com/crate-ci/typos (spell checker)
 [tool.typos.default.extend-words]
 linke = "linke"
+intoto = "intoto"
 
 [tool.typos.files]
 extend-exclude = [
