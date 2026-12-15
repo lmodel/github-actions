@@ -521,7 +521,8 @@ gha:runs_on a owl:DatatypeProperty ;
 	rdfs:seeAlso <https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on> ;
 	skos:altLabel "runs-on" ;
 	skos:definition "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one." ;
-	skos:inScheme gha:github_actions_workflow .
+	skos:inScheme gha:github_actions_workflow ;
+	skos:note "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs." .
 gha:secret_id a owl:DatatypeProperty ;
 	rdfs:label "secret_id" ;
 	skos:definition "The key a caller passes the secret under." ;

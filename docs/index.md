@@ -44,7 +44,8 @@ No check covers these rules:
 - that a list never repeats a key, such as two inputs with the same `input_id`
   or two jobs with the same `job_id`;
 - that `read-all`, `write-all` or `{}` stands alone in a `permissions` list,
-  and that `id-token` takes `write` or `none`, never `read`;
+  and that a scope takes only the levels GitHub allows it, such as `write` or
+  `none` for `id-token`;
 - that a ruleset whose `requires_check` names a check lists
   `required_status_checks` among its `rule_types`;
 - that only a composite action's outputs carry an `output_expression`.

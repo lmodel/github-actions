@@ -521,6 +521,8 @@ class GhaWorkflowJob(ConfiguredBaseModel):
          'domain_of': ['GhaWorkflowJob'],
          'see_also': ['https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_iduses']} })
     runs_on: Optional[list[str]] = Field(default=None, description="""The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one.""", json_schema_extra = { "linkml_meta": {'aliases': ['runs-on'],
+         'comments': ['An expression in `runs-on` is kept as written, since GitHub '
+                      'evaluates it only when the job runs.'],
          'domain_of': ['GhaWorkflowJob'],
          'see_also': ['https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on']} })
     runner_group: Optional[str] = Field(default=None, description="""The runner group the job's `runs-on.group` names.""", json_schema_extra = { "linkml_meta": {'aliases': ['group'],

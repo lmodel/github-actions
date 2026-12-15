@@ -1329,6 +1329,9 @@
         "runs_on": {
           "name": "runs_on",
           "description": "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one.",
+          "comments": [
+            "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs."
+          ],
           "from_schema": "https://w3id.org/lmodel/github-actions/github_actions_workflow",
           "see_also": [
             "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on"

@@ -982,6 +982,7 @@
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on"^^xsd:anyURI ;
 	skos:altLabel "runs-on" ;
 	skos:inScheme "https://w3id.org/lmodel/github-actions/github_actions_workflow"^^xsd:anyURI ;
+	skos:note "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs." ;
 	skos:prefLabel "runs_on" ;
 	linkml:description "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one." ;
 	linkml:domain_of <https://w3id.org/lmodel/github-actions/GhaWorkflowJob> ;
@@ -1347,6 +1348,7 @@
 <https://w3id.org/lmodel/github-actions/runs_on> a linkml:SlotDefinition ;
 	rdfs:seeAlso "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on"^^xsd:anyURI ;
 	skos:altLabel "runs-on" ;
+	skos:note "An expression in `runs-on` is kept as written, since GitHub evaluates it only when the job runs." ;
 	linkml:description "The runner labels from the job's `runs-on`: one label, a list, or the `labels` of a group. A runner must carry every one." ;
 	linkml:multivalued true ;
 	linkml:value_presence "ABSENT" .

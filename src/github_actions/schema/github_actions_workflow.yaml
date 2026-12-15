@@ -289,6 +289,10 @@ classes:
         multivalued: true
         see_also:
           - https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idruns-on
+        comments:
+          - >-
+            An expression in `runs-on` is kept as written, since GitHub
+            evaluates it only when the job runs.
       runner_group:
         aliases:
           - group
