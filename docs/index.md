@@ -36,8 +36,9 @@ less:
   itself, but not those of the `gha_identifier` and `gha_permission` types, so
   a job, input, output or secret key and a permission go unchecked.
 - Neither checks the rules: that a reusable workflow's triggers include
-  `workflow_call`, and that a job that calls a reusable workflow names no
-  runner labels or runner group.
+  `workflow_call`, that a job that calls a reusable workflow names no runner
+  labels or runner group, and that each output of a composite action has an
+  `output_expression`.
 
 No check covers these rules:
 

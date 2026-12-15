@@ -49,7 +49,7 @@ uvx ktl skills install --scope user --skill ktl-librarian --skill ktl-curator   
 - **Knowledge-bundle changes**: `cd .lokf && just lokf-validate` must pass, and `knowledge-registrar.yaml` runs on any `.lokf/**` change.
 - **`lint-and-docs.yaml` is easy to trip locally**: ShellCheck, actionlint, markdownlint against `.markdownlint-cli2.jsonc`, link-checking against `lychee.toml`, and codespell over every `*.md`.
 - **Actions are pinned to commit SHAs**, the version in a trailing comment, and bumped by Dependabot, never by hand to a tag.
-- **The ktl pin and the sidecar copies move together.** The pull request that the daily [`knowledge-sync.yaml`](.github/workflows/knowledge-sync.yaml) run opens moves both; to move sooner, run `.lokf/scripts/knowledge-sync.sh --pr <tag>`. Never move `ktl==` in `.lokf/pyproject.toml` alone.
+- **The ktl pin and the sidecar copies move together.** The daily [`knowledge-sync.yaml`](.github/workflows/knowledge-sync.yaml) run's pull request moves both; to move sooner, run `.lokf/scripts/knowledge-sync.sh --pr <tag>`. Never move `ktl==` in `.lokf/pyproject.toml` alone.
 - **If your change alters behaviour** (not just wording), add an entry under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 - Keep changes focused, and fill in the pull request template's checklist.
 
