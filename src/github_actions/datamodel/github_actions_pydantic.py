@@ -841,7 +841,10 @@ class GhaRequiredStatusCheck(ConfiguredBaseModel):
                       "calling job's `if` or `needs` skips the call, which GitHub "
                       "records under the caller's name alone, so the required check "
                       'stays pending and blocks the merge. skip_conditions records '
-                      'each of these.',
+                      'each of these. A branch filter also skips the run, for a pull '
+                      'request into a branch it leaves out; skip_conditions does not '
+                      'record it, because only a ruleset says which branches need the '
+                      'check.',
                       "SLSA's Source track lets an organization carry such a control "
                       'into a Source Verification Summary Attestation as an '
                       'ORG_SOURCE_ property, whose meaning the organization defines; '

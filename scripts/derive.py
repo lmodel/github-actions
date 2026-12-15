@@ -50,7 +50,11 @@ own ``if``, or because a job it ``needs`` failed or was skipped, reports
 success, so the check passes without running; ``if: always()`` never skips.
 A path filter skips the run, and a calling job's ``if`` or ``needs`` skips
 the call, so no check run carries the name and the check stays pending.
-``--strict`` makes findings fail too.
+A branch filter skips the run for a pull request into a branch it leaves
+out. Only the rulesets say which branches need the check, so with
+``--rulesets``, a check that an active ruleset requires on a branch that no
+event of its workflow runs for is also a finding. ``--strict`` makes
+findings fail too.
 
 The files are read as data and never run, and the script calls no network,
 so it is safe on files a pull request changed. Usage::
@@ -62,6 +66,7 @@ so it is safe on files a pull request changed. Usage::
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import itertools
 import json
 import os
@@ -87,6 +92,10 @@ ALWAYS = re.compile(r"^\s*(\$\{\{\s*)?always\(\s*\)(\s*\}\})?\s*$")
 STATUS_FUNCTION = re.compile(r"\b(always|failure|cancelled)\(\s*\)")
 # The app GitHub Actions reports its check runs as.
 ACTIONS_APP_ID = 15368
+# The events whose branch filter names the branch a pull request targets.
+PULL_REQUEST_EVENTS = ("pull_request", "pull_request_target")
+# A ruleset pattern that names more than one ref.
+REF_WILDCARD = re.compile(r"[*?\[\]{}]")
 
 
 class _Dumper(yaml.SafeDumper):
@@ -485,12 +494,18 @@ def _exported(path: Path):
 
 def read_rulesets(paths: list[Path]) -> dict:
     """The rulesets in the files given, and the rules in effect on the default branch when a file lists them."""
-    evidence = {"rulesets": [], "branch_rules": None, "default_branch": None}
+    evidence = {
+        "rulesets": [],
+        "branch_rules": None,
+        "default_branch": None,
+        "repository": None,
+    }
     seen = set()
     for path in paths:
         data = _exported(path)
         if isinstance(data, dict) and "rulesets" in data:
             rulesets = data.get("rulesets") or []
+            evidence["repository"] = data.get("repository") or evidence["repository"]
             if data.get("branch_rules") is not None:
                 evidence["branch_rules"] = (evidence["branch_rules"] or []) + data[
                     "branch_rules"
@@ -581,6 +596,208 @@ def required_checks(evidence: dict) -> dict[str, dict]:
     return checks
 
 
+def _filter_regex(pattern: str) -> re.Pattern | None:
+    """A workflow's branch filter pattern as a regular expression.
+
+    By GitHub's filter pattern cheat sheet, `*` matches any characters but
+    `/`, `**` matches any characters, `?` and `+` make the character before
+    them optional or repeatable, `[]` matches one character it lists, and a
+    backslash escapes the next character. None stands for a pattern this
+    script cannot read.
+    """
+    parts: list[str] = []
+    i = 0
+    while i < len(pattern):
+        char = pattern[i]
+        if char == "\\" and i + 1 < len(pattern):
+            parts.append(re.escape(pattern[i + 1]))
+            i += 2
+        elif pattern.startswith("**", i):
+            parts.append(".*")
+            i += 2
+        elif char == "*":
+            parts.append("[^/]*")
+            i += 1
+        elif char in "?+" and parts and parts[-1][-1] not in "*?+":
+            parts[-1] += char
+            i += 1
+        elif char == "[" and "]" in pattern[i + 1 :]:
+            end = pattern.index("]", i + 1)
+            parts.append(pattern[i : end + 1])
+            i = end + 1
+        else:
+            parts.append(re.escape(char))
+            i += 1
+    try:
+        return re.compile("".join(parts))
+    except re.error:
+        return None
+
+
+def _branch_matches(regex: re.Pattern, branch: str) -> bool:
+    """Whether a filter pattern matches the branch, by its name or its full ref."""
+    return bool(regex.fullmatch(branch) or regex.fullmatch(f"refs/heads/{branch}"))
+
+
+def _admits(spec, branch: str | None, excluded: list[str]) -> bool:
+    """Whether a pull request event runs for a pull request into the branch.
+
+    With no branch, it says whether the event runs for a pull request into
+    every branch but those the ruleset patterns in `excluded` leave out. A
+    pattern this script cannot read counts as admitting the branch.
+    """
+    spec = spec if isinstance(spec, dict) else {}
+    if "branches" in spec:
+        patterns = [str(p) for p in _list(spec["branches"])]
+        if branch is None:
+            return "**" in patterns and not any(p.startswith("!") for p in patterns)
+        admitted = False
+        for pattern in patterns:
+            negated = pattern.startswith("!")
+            regex = _filter_regex(pattern[1:] if negated else pattern)
+            if regex is None:
+                return True
+            if _branch_matches(regex, branch):
+                admitted = not negated
+        return admitted
+    if "branches-ignore" in spec:
+        patterns = [str(p) for p in _list(spec["branches-ignore"])]
+        if branch is None:
+            return all(
+                any(fnmatch.fnmatchcase(f"refs/heads/{p}", x) for x in excluded)
+                for p in patterns
+            )
+        regexes = [_filter_regex(p) for p in patterns]
+        return None in regexes or not any(_branch_matches(r, branch) for r in regexes)
+    return True
+
+
+def _runs_for(on, branch: str | None, excluded: list[str]) -> bool:
+    """Whether a workflow runs for a pull request into the branch, or into
+    every branch a ruleset targets when the branch is None.
+
+    A pull request event runs when its branch filter admits the branch. A push
+    event runs for the pull request's own branch, which this script cannot
+    know, so it counts unless it names the branches it runs for or filters
+    tags alone.
+    """
+    events = on if isinstance(on, dict) else dict.fromkeys(_triggers(on))
+    for event, spec in events.items():
+        spec = spec if isinstance(spec, dict) else {}
+        if event in PULL_REQUEST_EVENTS and _admits(spec, branch, excluded):
+            return True
+        if (
+            event == "push"
+            and "branches" not in spec
+            and ("branches-ignore" in spec or not {"tags", "tags-ignore"} & spec.keys())
+        ):
+            return True
+    return False
+
+
+def _applies(ruleset: dict, repository: str | None) -> bool:
+    """Whether a ruleset applies to the repository, as far as its conditions say.
+
+    A repository's own ruleset does. An organization's applies when its
+    `repository_name` condition admits the repository's name. One that selects
+    repositories in any other way, or by name when the evidence names no
+    repository, is left out.
+    """
+    if ruleset.get("source_type") == "Repository":
+        return True
+    conditions = ruleset.get("conditions") or {}
+    if set(conditions) - {"ref_name", "repository_name"}:
+        return False
+    names = conditions.get("repository_name")
+    if names is None:
+        return True
+    if not repository:
+        return False
+    name = repository.rsplit("/", 1)[-1]
+
+    def named(patterns) -> bool:
+        return any(
+            p == "~ALL" or fnmatch.fnmatchcase(name, str(p)) for p in patterns or []
+        )
+
+    return named(names.get("include")) and not named(names.get("exclude"))
+
+
+def _ruleset_branches(ruleset: dict, default_branch: str | None) -> list[str | None]:
+    """The branches a ruleset targets that this script can name, None standing
+    for every branch.
+
+    A pattern with a wildcard names no branch this script can test, nor does
+    `~DEFAULT_BRANCH` when the evidence does not name the default branch. A
+    branch the ruleset also excludes is left out.
+    """
+    ref = (ruleset.get("conditions") or {}).get("ref_name") or {}
+    excluded = [str(p) for p in ref.get("exclude") or []]
+    branches: list[str | None] = []
+    for pattern in map(str, ref.get("include") or []):
+        if pattern == "~ALL":
+            branch = None
+        elif pattern == "~DEFAULT_BRANCH" and default_branch:
+            branch = default_branch
+        elif pattern.startswith("refs/heads/") and not REF_WILDCARD.search(pattern):
+            branch = pattern.removeprefix("refs/heads/")
+        else:
+            continue
+        if branch is not None and any(
+            x == "~ALL"
+            or (x == "~DEFAULT_BRANCH" and branch == default_branch)
+            or fnmatch.fnmatchcase(f"refs/heads/{branch}", x)
+            for x in excluded
+        ):
+            continue
+        if branch not in branches:
+            branches.append(branch)
+    return branches
+
+
+def branch_findings(
+    workflows: dict[str, dict], checks: dict[str, list[dict]], evidence: dict
+) -> list[str]:
+    """Each required check that stays pending on a pull request into a branch
+    an active ruleset targets, because no workflow that reports it runs there.
+
+    A branch filter skips the whole run, as a path filter does, so no check
+    run carries the check's name. Only an active ruleset blocks a merge.
+    """
+    found = []
+    for ruleset in evidence["rulesets"]:
+        if (
+            ruleset.get("enforcement") != "active"
+            or (ruleset.get("target") or "branch") != "branch"
+            or not _applies(ruleset, evidence.get("repository"))
+        ):
+            continue
+        ref = (ruleset.get("conditions") or {}).get("ref_name") or {}
+        excluded = [str(p) for p in ref.get("exclude") or []]
+        branches = _ruleset_branches(ruleset, evidence.get("default_branch"))
+        for entry, _ in _required(ruleset.get("rules")):
+            if entry.get("integration_id") not in (None, ACTIONS_APP_ID):
+                continue
+            context = entry["context"]
+            paths = [
+                path
+                for path, records in checks.items()
+                if any(r.get("check_context") == context for r in records)
+            ]
+            subject = "the workflow does" if len(paths) == 1 else "these workflows do"
+            for branch in branches if paths else []:
+                if any(_runs_for(_on(workflows[p]), branch, excluded) for p in paths):
+                    continue
+                where = "every branch" if branch is None else branch
+                found.append(
+                    f"{' and '.join(paths)}: ruleset {ruleset.get('id')} requires"
+                    f" {context!r} on {where}, but {subject} not run for a pull request"
+                    f" into {where}, so the check stays pending"
+                    f" {'on some' if branch is None else 'there'}, which blocks the merge"
+                )
+    return found
+
+
 def derive(
     root: Path, exclude: list[str] | None = None, rulesets: dict | None = None
 ) -> dict:
@@ -602,6 +819,7 @@ def derive(
             r.get("id"): ruleset_facts(r) for r in rulesets["rulesets"]
         }
         derived["required_checks"] = required_checks(rulesets)
+        derived["findings"] += branch_findings(workflows, derived["checks"], rulesets)
     return derived
 
 
