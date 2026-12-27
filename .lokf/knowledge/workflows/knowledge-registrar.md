@@ -3,7 +3,7 @@ type: GhaWorkflow
 id: https://w3id.org/lmodel/github-actions/knowledge/workflows/knowledge-registrar
 genre: reference
 title: Knowledge Registrar (knowledge-registrar.yaml)
-description: "The Knowledge Registrar workflow, .github/workflows/knowledge-registrar.yaml: the gate on the knowledge bundle, run on pull requests that touch .lokf/ or knowledge_bundle/, every Monday at 06:00 UTC and by hand. It validates the bundle and its relation targets, runs the conventions script, checks the run records, and checks that each confirmation by a person that a pull request adds, changes or removes is backed by that person's approval or signed commit."
+description: "The Knowledge Registrar workflow, .github/workflows/knowledge-registrar.yaml: the gate on the knowledge bundle, run on pull requests that touch .lokf/ or knowledge_bundle/, every Monday at 06:17 UTC and by hand. It validates the bundle and its relation targets, runs the conventions script, checks the run records, and checks that each confirmation by a person that a pull request adds, changes or removes is backed by that person's approval or signed commit."
 resource: .github/workflows/knowledge-registrar.yaml
 workflow_path: .github/workflows/knowledge-registrar.yaml
 triggers:
@@ -40,7 +40,7 @@ sources:
   - id: knowledge-registrar-on
     resource: .github/workflows/knowledge-registrar.yaml
     title: the on key
-    excerpt: '- cron: "0 6 * * 1" # Mondays at 06:00 UTC'
+    excerpt: '- cron: "17 6 * * 1" # Mondays at 06:17 UTC'
   - id: knowledge-registrar-jobs
     resource: .github/workflows/knowledge-registrar.yaml
     title: the header comment on the three jobs
@@ -79,7 +79,7 @@ sources:
     excerpt: "**Knowledge-bundle changes**: `cd .lokf && just lokf-validate` must pass, and `knowledge-registrar.yaml` runs on any `.lokf/**` change."
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:28Z"
+  at: "2026-12-27T18:53:01Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -90,7 +90,7 @@ verified:
 
 `.github/workflows/knowledge-registrar.yaml` is the workflow named "Knowledge Registrar". A header comment says that it keeps the knowledge bundle's records well formed, with their provenance recorded, and never judges whether their content is true, which is the curator's job.[^knowledge-registrar.yaml] NOTICE says that it is a copy of a ktl-sidecar template from the Knowledge Trust Ladder (KTL) repository.[^notice-ktl-sidecar-templates]
 
-It runs on a pull request that touches `.lokf/`, `knowledge_bundle/` or the workflow itself, every Monday at 06:00 UTC, and by hand.[^knowledge-registrar-on] CONTRIBUTING.md says that it runs on any `.lokf/**` change, and that `cd .lokf && just lokf-validate` must pass for a change to the knowledge bundle.[^contributing-bundle-changes]
+It runs on a pull request that touches `.lokf/`, `knowledge_bundle/` or the workflow itself, every Monday at 06:17 UTC, and by hand.[^knowledge-registrar-on] CONTRIBUTING.md says that it runs on any `.lokf/**` change, and that `cd .lokf && just lokf-validate` must pass for a change to the knowledge bundle.[^contributing-bundle-changes]
 
 ## Its three jobs
 
