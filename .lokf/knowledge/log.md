@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-27
+
+* **Changed**: Knowledge Librarian runs on one weekday of the repository's own, and commits its run records to a branch without a pull request.
+* **Changed**: Knowledge Registrar runs at 06:17 UTC on Mondays.
+* **Changed**: Knowledge sync has a fourth job, `lock`, which checks the patch and its lock with a token that cannot write.
+* **Changed**: Knowledge website also builds on a change to an `exhibit.json`, and fetches the pages' libraries with npm at pinned hashes.
+
 ## 2026-12-15
 
 * **Changed**: Security policy says that a ruleset holds the `v*` release tags and that secret scanning with push protection is on, as SECURITY.md now does. Required reviewers on the `release` Environment are the one setting still not in force.
