@@ -57,7 +57,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-10-28T21:21:37Z"
+    at: "2026-12-29T13:46:36Z"
 ---
 
 # Lint & docs (lint-and-docs.yaml)

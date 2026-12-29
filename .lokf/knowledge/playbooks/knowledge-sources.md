@@ -60,7 +60,7 @@ sources:
   - resource: knowledge_bundle
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T16:29:35Z"
+  at: "2026-12-29T13:46:36Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -79,7 +79,7 @@ Each concept derived from a file or folder of this repository names it by its pa
 | `project.justfile`, `.lokf/schema/github-actions.yaml`, `.lokf/justfile`, the README's Knowledge Trust Ladder (KTL) section | the domain-schema section of `datasets/github-actions-linkml-schema` | re-read the `--root` list, the `LOKF_CMD` note, the copy's notes, the `schema :=` line and the renamed keys |
 | `README.md` (What it models, Influences, Mappings, Not modelled here), `docs/about.md`, `.linkmllint.yaml` | `explanations/scope-and-influences`, `explanations/element-names`, the four `references/` | re-read each section and the lint comment |
 | `src/github_actions/schema/schemastore/`, the SchemaStore section of `NOTICE` | `datasets/schemastore-copy` | re-read the pinned commit and each file's `$id`; the upstream watch compares the blobs weekly |
-| `scripts/check_upstream_release.py`, `.github/scripts/report-issue.sh` | `playbooks/update-upstream-pins`, `workflows/upstream-watch` | re-read `PINNED_COMMIT`, `PINNED_API_VERSION`, `DOCS_READ`, `KNOWN_DIFFERENCES`, the issue title, which issue is reused and how a long report is cut |
+| `scripts/check_upstream_release.py`, `.github/scripts/report-issue.sh`, `tests/test_watch.py` | `playbooks/update-upstream-pins`, `workflows/upstream-watch` | re-read `PINNED_COMMIT`, `PINNED_API_VERSION`, `DOCS_READ`, `KNOWN_DIFFERENCES`, the issue title, which issue is reused and how a long report is cut, and that `tests/test_watch.py` still exercises the three exit codes with no network |
 | `scripts/derive.py`, `scripts/github_export.py`, `tests/derive/`, `tests/test_derive.py`, `tests/test_github_export.py`, the README's Deriving the facts from a repository section, the sentences on both scripts in `SECURITY.md` | `playbooks/derive-and-check`, the `tests/test_derive.py` section of `datasets/test-data`, the naming details in `glossary/required-status-check` | re-read both docstrings, the options, `ITEM_KEYS`, `RULESET_KEYS`, `CHECK_KEYS` and the finding rules; re-list the fixtures and re-count the tests; run `uv run --quiet scripts/derive.py --exclude tests/ --check .lokf/knowledge` and expect no drift |
 | `justfile`, `project.justfile`, `.linkml/generators.yaml`, `project/`, `src/github_actions/datamodel/`, `docs/schema/`, `docs/elements/`, `.pre-commit-config.yaml`, `.gitignore` | `datasets/generated-artefacts` | re-read the `gen-project` and `gen-doc` recipes of `justfile`, the `gen-merged` and `lokf-adapt` recipes of `project.justfile`, the `excludes`, and the `.gitignore` line on `docs/elements/`; re-list `project/*/` |
 | `tests/data/`, `tests/test_data.py`, `tests/test_schema_rules.py`, `tests/neighbours/slsa.yaml`, `examples/README.md` | `datasets/test-data` | re-count `valid/` and `invalid/` per class; re-read the naming rule, the tests and the comment on the slsa neighbour |
@@ -87,7 +87,7 @@ Each concept derived from a file or folder of this repository names it by its pa
 | `CONTRIBUTING.md`, `.copier-answers.yml`, the `test`, `lint` and `update` recipes of `justfile` | `playbooks/regenerate-and-test` | confirm the setup, the checklist and the recipes |
 | `.releaserc.json`, `.github/scripts/changelog-release.mjs`, `CHANGELOG.md`, `pyproject.toml`, the Releasing section of `CONTRIBUTING.md` | `playbooks/release` | re-read the release rules, the commands, the baseline paragraph and the versioning settings |
 | the eleven files in `.github/workflows/`, `lychee.toml`, `.markdownlint-cli2.jsonc` | the eleven `workflows/` concepts | re-read each file's `on` keys, its top-level `permissions`, and each job's id, `name`, `runs-on` and `permissions`, which the derivation check above compares too; check that none names `workflow_call`; re-read the exclusions and the remap in `lychee.toml` and the ignores and the rules turned off in `.markdownlint-cli2.jsonc` |
-| `website/` | `services/documentation-site` | re-read `site.toml` and `website/README.md` |
+| `website/` | `services/documentation-site` | re-read `site.toml`, `website/README.md`, `website/hugo.toml` and `website/scripts/build.sh` |
 | `NOTICE`, `LICENSE`, the License sections of `README.md` and `CONTRIBUTING.md` | `policies/license-and-attribution` | re-read each third-party entry |
 | `SECURITY.md`, `.github/dependabot.yml` | `policies/security-policy` | re-read the table of surfaces and the repository settings |
 | `AI_COVENANT.md` | `policies/ai-covenant` | re-read the project note and the section on agent automation |
