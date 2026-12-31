@@ -49,7 +49,7 @@ generated:
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-12-15T16:29:35Z"
+    at: "2026-12-29T13:46:36Z"
 ---
 
 # Scorecard (scorecard.yml)

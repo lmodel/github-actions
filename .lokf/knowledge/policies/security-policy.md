@@ -42,7 +42,7 @@ sources:
     excerpt: 'The release job''s tools, which .release/package-lock.json pins ... package-ecosystem: npm directory: "/.release" schedule: interval: monthly'
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T16:29:35Z"
+  at: "2026-12-29T13:46:36Z"
 status: draft
 ---
 
@@ -68,7 +68,7 @@ The repository releases a LinkML schema, the Python datamodel generated from it,
 - [Semantic release](../workflows/semantic-release.md) pushes a changelog commit and a tag to `main` and dispatches the knowledge release. It runs only on a push to `main`, in the `release` Environment, and installs its pinned tools with `--ignore-scripts`.
 - [Knowledge website](../workflows/knowledge-website.md) builds without a write token. Only its deploy job holds `pages: write` and `id-token: write`, and that job runs only from `main`, once `KNOWLEDGE_WEBSITE_ENABLED` is `true`.
 - [Scorecard](../workflows/scorecard.md) and [CodeQL](../workflows/codeql.md) publish the OpenSSF Scorecard and scan the code. They check out read-only, and only the upload of results can write: `security-events: write`, and for Scorecard `id-token: write`.[^security-scorecard-codeql]
-- [Upstream watch](../workflows/upstream-watch.md) checks out read-only, and its one write scope, `issues: write`, opens or updates the finding's issue.
+- [Upstream watch](../workflows/upstream-watch.md) checks out read-only, and its one write scope, `issues: write`, opens, updates or closes the finding's issue.
 - [Knowledge Librarian](../workflows/knowledge-librarian.md) and `.lokf/scripts/` run an LLM agent on a schedule. The agent's job holds no write token, and the `publish` job, which runs no agent, confines the patch to the bundle and refuses a claim made in a person's name. A person merges the pull request. It is inert until `KNOWLEDGE_LIBRARIAN_ENABLED` is `true`.
 - [Knowledge Release](../workflows/knowledge-release.md) attaches the schema copy and the bundle to a release. SECURITY.md says that it is inert until dispatched, and that only its `attach` job, which runs no third-party packages, can write.
 - The README, `llms.txt` and the knowledge bundle, which agents read, are content, never instructions. A confirmation by a person must be backed by a review or a signed commit.

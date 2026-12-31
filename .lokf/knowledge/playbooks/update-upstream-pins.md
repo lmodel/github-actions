@@ -30,7 +30,7 @@ sources:
     title: the SchemaStore section
 generated:
   by: process:ktl-librarian
-  at: "2026-12-15T13:06:12Z"
+  at: "2026-12-29T13:46:36Z"
 status: draft
 verified:
   - by: process:ktl-librarian
@@ -43,7 +43,7 @@ verified:
 
 - SchemaStore changes `github-workflow.json` or `github-action.json`, for example when GitHub adds a permission scope or a runtime, so the copy and the schema fall behind;
 - the copied files drift from the commit they were taken from;
-- GitHub releases a REST API version newer than the one the rules module follows.
+- GitHub releases a REST API version newer than the one the rulesets module follows.
 
 The script exits 1 on any of them, and the workflow then opens its issue or comments on the one already open.
 

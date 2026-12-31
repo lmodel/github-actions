@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-29
+
+* **Changed**: the third pin bullet now says the rulesets module, as scripts/check_upstream_release.py's docstring currently does.
+* **Changed**: the Upstream watch bullet says its issues: write scope also closes the finding's issue once the check passes again, as SECURITY.md and the workflow now do.
+* **Changed**: the source map's upstream-pins row names tests/test_watch.py, added in 53e2a26, and the website row names hugo.toml and scripts/build.sh, which the site concept already cites.
+* **Changed**: Upstream watch now says, from 53e2a26, that it closes its issue once the check passes, that a second permission, actions: read, lets it tell whether last week's run also met a source that did not answer, and that the script's new exit code 2 tolerates one such week before it is treated as a finding.
+
 ## 2026-12-27
 
 * **Changed**: Knowledge Librarian runs on one weekday of the repository's own, and commits its run records to a branch without a pull request.
